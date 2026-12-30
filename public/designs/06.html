@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 — بوتيك فاخر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1f1b;color:#efe6d5;font-family:Tajawal,sans-serif}
+.meta{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:11px 26px;background:#071613;border-bottom:1px solid #1e3a33;font-size:12.5px}
+.meta b{font-family:'Cormorant Garamond',serif;font-size:21px;color:#c9a227}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 26px 60px}
+.site{border:1px solid #23433b;background:#0c2621;box-shadow:0 40px 90px -60px #000}
+.top{display:flex;align-items:center;gap:18px;padding:20px 30px;border-bottom:1px solid #1e3a33}
+.logo{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:4px;color:#c9a227}
+.logo small{display:block;font-family:Tajawal;font-size:9px;letter-spacing:6px;color:#7d8f86;margin-top:2px}
+.nav{display:flex;gap:22px;margin-inline-start:auto;font-size:11.5px;letter-spacing:1px;color:#a9b8b0}
+.nav a{color:inherit;text-decoration:none}.nav a.on{color:#c9a227}
+.btn-o{margin-inline-start:18px;font-size:11px;font-weight:700;letter-spacing:1px;padding:10px 18px;border:1px solid #c9a227;color:#c9a227;background:none;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #1e3a33}
+.hero-txt{padding:54px 40px 50px}
+.rule{width:40px;height:1px;background:#c9a227;margin-bottom:22px}
+h1{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:.5px}
+h1 em{font-style:italic;color:#c9a227;display:block}
+.hero p{font-size:12.5px;line-height:2.1;color:#9fb0a8;margin:20px 0 28px;max-width:34ch;font-weight:300}
+.cta{display:flex;gap:12px}
+.btn{font-size:11.5px;font-weight:700;letter-spacing:1px;padding:13px 24px;background:#c9a227;color:#0a1f1b;border:1px solid #c9a227;cursor:pointer}
+.btn.ghost{background:none;color:#efe6d5;border-color:#3a5a52}
+.hero-art{border-inline-start:1px solid #1e3a33;background:radial-gradient(circle at 50% 30%,#16362f,#0a1f1b 70%);display:grid;place-items:center;padding:30px}
+.ticket{border:1px dashed #4a6b62;padding:26px 22px;text-align:center;width:74%;background:rgba(255,255,255,.02)}
+.ticket .k{font-size:9px;letter-spacing:5px;color:#7d8f86}
+.ticket .t{font-family:'Cormorant Garamond',serif;font-size:26px;color:#c9a227;margin:10px 0 4px}
+.ticket .s{font-size:11px;color:#9fb0a8;letter-spacing:1px}
+.ticket .d{margin-top:14px;padding-top:12px;border-top:1px dashed #4a6b62;font-size:10.5px;color:#7d8f86;letter-spacing:2px}
+.rail{display:flex;justify-content:center;gap:0;border-bottom:1px solid #1e3a33}
+.rail div{padding:14px 20px;font-size:11px;letter-spacing:1.5px;color:#8a9c94;border-inline-end:1px solid #1e3a33}
+.rail div:last-child{border:none}
+.rail div.on{color:#c9a227;background:rgba(201,162,39,.06)}
+.sec{text-align:center;padding:34px 0 20px}
+.sec h2{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:1px}
+.sec span{display:block;font-size:9.5px;letter-spacing:6px;color:#7d8f86;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 30px 34px}
+.card{border:1px solid #1e3a33;background:#0e2b25;text-align:center;padding-bottom:14px}
+.poster{height:140px;background:linear-gradient(160deg,#17403a,#0c2621);display:grid;place-items:center;color:#4f6d64;font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:3px;border-bottom:1px solid #1e3a33}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:19px;margin:12px 0 4px;color:#efe6d5}
+.card .m{font-size:10px;color:#7d8f86;letter-spacing:1px}
+.times{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.times b{font-size:10px;letter-spacing:1px;padding:4px 8px;border:1px solid #3a5a52;color:#c9a227;font-weight:700}
+.times b.hot{background:#c9a227;color:#0a1f1b;border-color:#c9a227}
+.tvlabel{margin:42px 0 12px;text-align:center;font-size:9px;letter-spacing:6px;color:#7d8f86}
+.tv{aspect-ratio:16/9;border:1px solid #23433b;background:#081a17;padding:26px 34px;display:flex;flex-direction:column;gap:14px}
+.tvhead{display:flex;align-items:center;gap:16px;border-bottom:1px solid #1e3a33;padding-bottom:12px}
+.tvhead b{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:3px;color:#c9a227}
+.tvhead span{font-size:10px;letter-spacing:2px;color:#7d8f86}
+.tvhead .c{margin-inline-start:auto;font-family:'Cormorant Garamond',serif;font-size:24px;color:#efe6d5}
+.now{text-align:center;font-size:9.5px;letter-spacing:5px;color:#7d8f86}
+.now b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.5px;color:#efe6d5;margin-top:4px}
+.tvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1}
+.tvc{border:1px solid #1e3a33;padding:12px;display:flex;flex-direction:column;gap:5px;text-align:center}
+.tvc .t{font-family:'Cormorant Garamond',serif;font-size:15px}
+.tvc .s{font-size:9px;letter-spacing:1px;color:#7d8f86}
+.tvc .tt{margin-top:auto;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.tvc .tt i{font-style:normal;font-size:9.5px;color:#c9a227;border:1px solid #3a5a52;padding:2px 5px}
+</style></head><body>
+<div class="meta"><b>06</b><b style="font-family:Tajawal;font-size:14px;color:#efe6d5">بوتيك فاخر — Luxury Boutique</b><span style="color:#8a9c94">أخضر داكن + ذهبي · خطوط رفيعة · إحساس فندقي راقٍ</span></div>
+<div class="wrap">
+  <div class="site">
+    <div class="top"><div class="logo">CINEMA PLUS<small>سينما بلاس · PRIVATE SCREENING</small></div>
+      <div class="nav"><a class="on" href="#">الأفلام</a><a href="#">الألعاب</a><a href="#">النادي</a><a href="#">المقهى</a></div>
+      <button class="btn-o">احجز</button></div>
+    <div class="hero">
+      <div class="hero-txt"><div class="rule"></div>
+        <h1>ليلة سينمائية<em>بمقاعد مختارة</em></h1>
+        <p>قاعات صغيرة، خدمة هادئة، وتجربة مصمّمة لعدد محدود من الضيوف. احجز مقعدك مسبقًا.</p>
+        <div class="cta"><button class="btn">احجز تذكرتك</button><button class="btn ghost">الأفلام</button></div></div>
+      <div class="hero-art"><div class="ticket"><div class="k">ADMIT ONE</div><div class="t">ظل المدينة</div><div class="s">قاعة VIP · 19:00</div><div class="d">SEAT B-12 · 23 DEC</div></div></div>
+    </div>
+    <div class="rail"><div class="on">الأربعاء 23</div><div>الخميس 24</div><div>الجمعة 25</div><div>السبت 26</div><div>الأحد 27</div></div>
+    <div class="sec"><h2>الأفلام المعروضة</h2><span>NOW SHOWING</span></div>
+    <div class="grid">
+      <div class="card"><div class="poster">POSTER</div><h3>ظل المدينة</h3><div class="m">إثارة · 128 د · ★ 8.6</div><div class="times"><b>14:00</b><b class="hot">19:00</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>رحلة الصحراء</h3><div class="m">مغامرة · 142 د · ★ 8.1</div><div class="times"><b>16:30</b><b class="hot">19:00</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>النجم الأخير</h3><div class="m">خيال علمي · 155 د · ★ 9.0</div><div class="times"><b>19:00</b><b class="hot">21:30</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>قلوب حائرة</h3><div class="m">رومانسي · 112 د · ★ 7.4</div><div class="times"><b>14:00</b><b>21:30</b></div></div>
+    </div>
+  </div>
+  <div class="tvlabel">LOBBY SCREEN · شاشة العرض</div>
+  <div class="tv">
+    <div class="tvhead"><b>CINEMA PLUS</b><span>الأربعاء 23 ديسمبر</span><span class="c">19:42</span></div>
+    <div class="now">يُعرض الآن<b>ظل المدينة · 19:00</b></div>
+    <div class="tvgrid">
+      <div class="tvc"><div class="t">ظل المدينة</div><div class="s">إثارة · 128 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">رحلة الصحراء</div><div class="s">مغامرة · 142 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">النجم الأخير</div><div class="s">خيال علمي · 155 د</div><div class="tt"><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">قلوب حائرة</div><div class="s">رومانسي · 112 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+    </div>
+  </div>
+</div></body></html>

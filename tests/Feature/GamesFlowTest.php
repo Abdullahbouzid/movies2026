@@ -30,14 +30,14 @@ class GamesFlowTest extends TestCase
         $cheap = $game->prices()->create(['label' => '30 دقيقة', 'minutes' => 30, 'price' => 15, 'is_default' => true, 'sort_order' => 1]);
         $game->prices()->create(['label' => 'ساعة', 'minutes' => 60, 'price' => 25, 'sort_order' => 2]);
 
-        $slot = $game->playTimes()->create([
+        $game->playTimes()->create([
             'day_of_week' => now()->dayOfWeek,
             'start_time' => '12:00',
             'end_time' => '14:00',
             'is_active' => true,
         ]);
 
-        return [$game, $cheap, $slot];
+        return [$game, $cheap];
     }
 
     public function test_games_page_renders_from_database(): void
@@ -81,11 +81,10 @@ class GamesFlowTest extends TestCase
 
     public function test_booking_creates_pending_record_with_reference(): void
     {
-        [$game, $price, $slot] = $this->seedGame();
+        [$game, $price] = $this->seedGame();
 
         $response = $this->post("/games/{$game->id}/book", [
             'game_price_id' => $price->id,
-            'play_time_id' => $slot->id,
             'play_date' => now()->toDateString(),
             'full_name' => 'أحمد محمد علي',
             'country_code' => '+218',
@@ -108,11 +107,10 @@ class GamesFlowTest extends TestCase
 
     public function test_booking_returns_json_with_qr_when_requested(): void
     {
-        [$game, $price, $slot] = $this->seedGame();
+        [$game, $price] = $this->seedGame();
 
         $response = $this->postJson("/games/{$game->id}/book", [
             'game_price_id' => $price->id,
-            'play_time_id' => $slot->id,
             'play_date' => now()->toDateString(),
             'full_name' => 'أحمد محمد علي',
             'country_code' => '+218',
@@ -135,11 +133,10 @@ class GamesFlowTest extends TestCase
 
     public function test_full_name_must_be_three_parts(): void
     {
-        [$game, $price, $slot] = $this->seedGame();
+        [$game, $price] = $this->seedGame();
 
         $this->from('/games')->post("/games/{$game->id}/book", [
             'game_price_id' => $price->id,
-            'play_time_id' => $slot->id,
             'play_date' => now()->toDateString(),
             'full_name' => 'أحمد',
             'country_code' => '+218',
@@ -214,7 +211,7 @@ class GamesFlowTest extends TestCase
             '/admin/games', '/admin/games/create', "/admin/games/{$game->id}/edit",
             '/admin/play-times', '/admin/game-bookings',
             '/admin/tournaments', '/admin/tournaments/create',
-            '/admin/tournament-announcements',
+            '/admin/announcements',
         ] as $url) {
             $this->actingAs($user)->get($url)->assertOk();
         }

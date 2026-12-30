@@ -2,183 +2,64 @@
 
 ## Project
 
-"سينما بلاس" (Cinema Plus) — Laravel 13 + Filament 5 (PHP 8.4) cinema site.
-Public frontend for movies + booking; admin panel at `/admin` for content.
+"سينما بلاس" (Cinema Plus) — Laravel 13 / PHP 8.4 cinema + entertainment venue system.
+Public site (movies, games, club, cafe) plus a **custom Arabic RTL admin console** at
+`/admin` (Filament was removed), a QR check-in screen, a cash treasury with daily
+closing, and a lobby TV screen.
 
-## Stack & Commands
+## Stack & commands
 
 ```bash
 composer install
-php artisan migrate:fresh --seed   # SQLite at database/database.sqlite
-php artisan storage:link           # exposes storage/app/public at /storage
+php artisan migrate:fresh --seed   # SQLite by default (database/database.sqlite)
+php artisan storage:link           # needed for uploaded posters/videos
 php artisan serve --port=8000
-php artisan test                   # 117 feature tests
+php artisan test                   # 35 feature tests
 ```
 
-Admin user: `admin@cinema.test` / `password`.
+Seeded admin: `admin@cinema.test` / `password`. Seeder is idempotent
+(`firstOrCreate` / `updateOrCreate`) and safe to re-run.
 
-## Data model
+## Layout (where things live)
 
-- `Genre` — name
-- `Package` — name, seats_count, includes
-- `Movie` — name, image, video (uploaded MP4/WebM/MOV, ≤150 MB), trailer_url
-  (external fallback), genre_id, description, duration, rating, ratings_count,
-  age_rating, status (`available` | `coming_soon`), badge (`trending`|`new`|`popular`),
-  poster_from/poster_to (gradient), accent_icon (coming-soon emoji), release_date
-- `movie_package` pivot — per-movie, per-package `price` (a movie has many packages)
-- `Showtime` — movie_id, day_of_week (0=Sunday..6=Saturday), start_time, end_time
-  (8 slots per movie per day)
-- `Booking` — booking_ref (`CP-XXXXXX`), movie/showtime/package, show_date, customer
-  fields, price, payment_status, attendance_status
-- `Game` — name, slug (auto from name), icon (emoji), image, description, meta,
-  devices_count (independent booking units per game),
-  color_from/color_to (gradient, deterministic palette fallback), badge
-  (`trending`|`new`|`popular`), rating, ratings_count, sort_order, is_active
-- `GamePrice` — game_id, label (`30 دقيقة`|`ساعة`|`ساعتان`), minutes, price,
-  is_default, sort_order (durations + prices per game)
-- `PlayTime` — game_id, day_of_week (0=Sunday..6=Saturday), start_time, end_time,
-  is_active; `PlayTime::$dayNames` maps int → English day name (Sunday…Saturday)
-- `GameBooking` — booking_ref (`GM-XXXXXX`), game/game_price, play_date,
-  duration_label/minutes (snapshot), price, customer fields, payment_status,
-  attendance_status; `qrPayload()` feeds the QR URL
-- `Tournament` — name, game_id, description, image, participants_count, format
-  (`knockout`|`league`|`groups`), status (`upcoming`|`open`|`drawn`|`running`|`finished`),
-  entry_fee, prize, starts_on, starts_at, drawn_at
-- `TournamentParticipant` — tournament_id, name, seed, is_bye
-- `TournamentMatch` — tournament_id, round, round_label, position, player_one_id,
-  player_two_id, scores, winner_id; `label()` → "playerOne × playerTwo"
-- `TournamentAnnouncement` — tournament_id, title, body, image, badge,
-  published_at, is_published; `published()` scope
-- `Club` — name, location, description, image, color_from/color_to, badge,
-  sort_order, is_active
-- `ClubPackage` — club_id, name, includes, people_count, start_time, end_time,
-  price, is_default, sort_order, is_active
-- `ClubBooking` — booking_ref, club/club_package, visit_date, package_name snapshot,
-  start_time/end_time, people_count, price, qr_path, customer fields
-  (full_name, country_name/code, phone, whatsapp_country_code, whatsapp),
-  payment_status, attendance_status
-- `EventPackage` — name, includes, people_count, price, image, is_default,
-  sort_order, is_active
-- `EventBooking` — booking_ref, event_package, event_date, start_time/end_time,
-  package_name snapshot, people_count, price, qr_path, customer fields, notes,
-  payment_status, attendance_status
-- `Branch` — name, location, phone, image, `services` (JSON array of
-  `cinema`|`games`|`club`|`events`, validated against `Branch::SERVICES` on save),
-  is_main (only one branch may be main — enforced in `booted()`), sort_order,
-  is_active. Relations: `bookings`, `gameBookings`, `clubBookings`, `eventBookings`.
-- Every booking table has a nullable `branch_id`. `App\Models\Concerns\BelongsToBranch`
-  fills it on create: the first active branch (main first, then `sort_order`)
-  that offers the booking's service, else the main branch, else null.
+```
+app/Http/Controllers/Admin/     custom panel controllers (one per resource)
+app/Http/Controllers/           public: Movie, Game, Club, Cafe, Tv, Verify, Qr, Media
+app/Http/Middleware/            EnsureAdmin, EnsureTreasuryAccess, EnsureContentManager
+app/Services/                   BookingService, PaymentService, TreasuryService, QrCodeService
+app/Support/                    TournamentDraw, Countries, BookingLookup
+resources/views/admin/          panel layout + one folder per resource
+resources/views/{movies,games,tv,verify}/  public views
+public/site/{index,club,cafe}.html         legacy static pages served via response()->file()
+public/css/admin.css            panel stylesheet (guide typography included)
+docs/SYSTEM-GUIDE-AR.md         Arabic operating scenario, rendered at /admin/guide
+```
 
-## Branches (فروع)
+## Theming & i18n
 
-- `/admin/branches` — `BranchResource`: form has a services `CheckboxList`
-  (`Branch::SERVICES`), the table shows service badges + a main-center badge, and
-  `getRelations()` registers four read-only relation managers
-  (`Branches/RelationManagers/*BookingsRelationManager`) that each list the
-  branch's bookings for one service. They share the abstract
-  `BranchBookingsRelationManager`; `canViewForRecord()` hides a tab when the
-  branch doesn't offer that service.
-- Booking admin tables (`Bookings`, `GameBookings`, `ClubBookings`,
-  `EventBookings`) reuse `BuildsBookingAdmin::branchColumn()` / `branchFilter()`
-  and their forms expose an editable `branch_id` select.
-- `BranchSeeder` (called first in `DatabaseSeeder`) creates المركز الرئيسي (all
-  services, `is_main`) plus a games-only and a cinema-only branch.
-- Tests: `tests/Feature/BranchFlowTest.php`.
+- Day/night: `data-theme="light|dark"` on `<html>`, toggled by `[data-theme-set]`
+  buttons in `public/js/cp-shell.js` (persisted in `localStorage['cp-theme']`,
+  defaults to `prefers-color-scheme`). Tokens live in `public/css/admin.css`
+  (`:root` = day, `[data-theme="dark"]` = night) and `public/css/cp-public.css`
+  (public pages) / inline `<style>` in the TV + static pages.
+- Language: `/locale/{ar|en}` stores `session('locale')` + cookie `cp_locale`
+  (`SetLocale` middleware reads both). Server-rendered chrome uses `lang/{ar,en}/ui.php`
+  via `__('ui.*')`; views still authored in Arabic are translated at runtime by
+  `public/js/cp-i18n.js` (exact-match dictionary, skips `[data-no-i18n]` subtrees).
+- Direction: `<html dir>` follows the locale; layouts use logical properties.
+- Brand: `public/logonew1.png` is shown on a white chip everywhere (works in both themes).
 
-## Games system (public `/games` + admin)
+## Admin console
 
-- Public `/games` is **DB-driven** (no longer the static `public/site/games.html`):
-  `GameController@index` builds a payload (games with prices + per-day play times,
-  week days, countries) printed as `window.GAMES`; `@book` stores a `GameBooking`
-  and returns JSON (`ok`, `reference`, `qr_url`, …) or redirects with `booked_ref`.
-- Views/assets: `resources/views/games/index.blade.php`, `public/css/games.css`,
-  `public/js/games.js` — ported from the original `games.html` design.
-- `app/Support/WeekSchedule.php` — `generate(array $times, $start, int $days)` expands
-  weekly slot templates into dated days (used by showtime creation).
-- `app/Support/GameSchedule.php` — `takenDevices(Game, $date)` / `freeDevices(Game, $slots)`
-  allocate the game's `devices_count` across a slot so the same device cannot be
-  double-booked.
-- `app/Support/PlayTimeConflict.php` — `firstOverlap()`/`clash()` detect an overlapping
-  time range for the same `game_id` + `day_of_week` (excluding self by id).
-- `app/Support/QrCode.php` — renders booking QR PNGs to `storage/app/public/qrcodes`
-  via `bacon/bacon-qr-code` (GDLib renderer; needs the PHP `gd` extension).
-- `app/Support/TournamentDraw.php` — single-elimination bracket builder: shuffles
-  participants, seeds them, pads to the nearest power of two with byes, and
-  auto-advances byes. Round labels: ربع النهائي / نصف النهائي / النهائي.
-- Filament resources: `Games` (with `PricesRelationManager` + `PlayTimesRelationManager`
-  tabs and a `prices` repeater in the form), `PlayTimes`, `GameBookings`,
-  `Tournaments` (with `ParticipantsRelationManager` + `MatchesRelationManager` and an
-  «إجراء القرعة» draw action), `TournamentAnnouncements`.
-- `GameSeeder` ports the original hardcoded games/tournament data; called from
-  `DatabaseSeeder` after `CinemaSeeder`.
-- Play-time conflicts are enforced twice: `PlayTime` has a `booted()` guard that throws
-  `ValidationException` (covers seeders, relation managers, any code path), and
-  `App\Rules\PlayTimeConflictRule` reports the clash on the `end_time` form field.
-- Tests: `tests/Feature/GamesFlowTest.php` covers the public page, payload, booking
-  persistence/JSON, validation, draw bracket, announcement, and admin resource pages.
-  `tests/Feature/SchedulingFlowTest.php` covers English day names, week auto-population,
-  device allocation, and play-time conflict rejection (model + admin form).
-
-## Layout
-
-- `app/Filament/Resources/{Genres,Packages,Movies,Showtimes,Bookings}/` — Filament 5
-  resources use `Schemas/` (form) + `Tables/` (table) subfolders.
-- `app/Filament/Resources/Movies/Concerns/ManagesPackagePrices.php` — trait used by
-  Create/Edit Movie pages. `mutateFormDataBeforeFill` seeds the `package_prices`
-  repeater; `extractPackagePrices` + `syncPackagePrices` persist pivot prices.
-- `app/Http/Controllers/MovieController.php` — public listing, detail, booking, ticket.
-  `index()` builds a `payload` array (movies with per-day showtimes and per-package
-  prices, packages, countries, week days) that the Blade view prints as
-  `window.CINEMA = @json($payload)`.
-- `app/Support/Countries.php` — country dial codes for phone/WhatsApp selects.
-- Views: `resources/views/movies/{index,show,ticket}.blade.php`, layout in
-  `resources/views/layouts/app.blade.php` (Arabic/RTL, Tajawal font, red brand).
-- The movies page (`resources/views/movies/index.blade.php`) is a **standalone**
-  document (no `@extends`): it links `public/css/movies.css` and
-  `public/js/movies.js`, which are the original `movies.html` design, and hydrates
-  from `window.CINEMA`. Booking posts JSON to `/movies/{id}/book` and renders the
-  success QR card in place.
-- `public/css/movies.css` + `public/js/movies.js` are the extracted original design
-  (hero, ticker, stats, badges, ticket tabs, country dropdown, QR ticket).
-- Original static site preserved in `Movies_extracted/Movies/` for reference
-  (branding, copy, poster gradients, data values).
-- The home page is served unchanged from `public/site/index.html` via
-  `response()->file(...)` so Blade does not parse the `@`/`{` characters.
-- `/club` and `/cafe` are now DB-driven: `ClubController@index` + `EventController@index`
-  render `resources/views/club/index.blade.php` and `resources/views/events/index.blade.php`
-  with `public/js/club.js` / `public/js/events.js`. Both post bookings as JSON and
-  render an in-place QR success card.
-- `VerifyController` serves `/verify/{ticket,game,club,event}/{ref}` pages so scanning a
-  booking QR shows its status.
-
-## Hero showcase (all four booking pages)
-
-- `App\Support\HeroShowcase` normalises one specialty's records into slide arrays
-  (`title`, `meta`, `description`, `image`, `gradient`, `icon`, `url`). Chain
-  `->movies()`, `->games()`, `->clubs()` or `->events()` then `->slides()`.
-- Each booking controller passes `'showcase' => (new HeroShowcase('#accent'))->…->slides()`;
-  the four views `@include('partials.hero-showcase')` so every hero shows its **own**
-  inventory — movies on `/movies`, games on `/games`, clubs on `/club`, event packages
-  on `/cafe`.
-- Assets: `public/css/hero-showcase.css` + `public/js/hero-showcase.js`. The track is a
-  CSS scroll-snap container, so cards stay readable without JS; the script only adds
-  arrows, dots and keyboard support. Hidden entirely when a specialty has no active rows.
-- Standalone views (movies/games) link the assets directly; layout-based views
-  (club/cafe) use the layout's `@stack('head')` for CSS and `@stack('scripts')` for JS.
-
-## Video uploads (150 MB)
-
-Three layers must agree, all driven by `config/uploads.php`:
-
-- PHP: `upload_max_filesize=160M`, `post_max_size=170M` — `public/.user.ini` for FPM/CGI,
-  plus the CLI `php.ini` for `php artisan serve`.
-- Livewire: `config/livewire.php` → `temporary_file_upload.rules = file|max:153600`,
-  `max_upload_time = 30` minutes.
-- Filament: `FileUpload::make('video')->maxSize(config('uploads.movie_video_max_kb'))`.
-
-Override with `MOVIE_VIDEO_MAX_KB` / `UPLOAD_MAX_MINUTES`. The Filament field keeps
-`trailer_url` as an external fallback; `Movie::videoUrl()` prefers the upload.
+- Routes: `routes/web.php` → `Route::prefix('admin')->name('admin.')`; guests are
+  redirected to `admin.login` via `redirectGuestsTo` in `bootstrap/app.php`.
+- Roles (`User::ROLES`): `admin` (everything), `cashier` (treasury + bookings),
+  `staff` (bookings + scan). Middleware aliases `admin`, `treasury`, `content`.
+- `BookingHubController` serves four booking types from one controller:
+  `movie|game|club|cafe` via `{type}` route param; list routes use
+  `->defaults('type', …)`.
+- Blade views use shared partial classes from `public/css/admin.css`
+  (`.card`, `.data`, `.kv`, `.badge`, `.empty`, `.guide`).
 
 ## Booking integrity, privacy & assets
 
@@ -253,20 +134,6 @@ Override with `MOVIE_VIDEO_MAX_KB` / `UPLOAD_MAX_MINUTES`. The Filament field ke
   `App\Support\SeatAvailability` (cinema) and `App\Support\SlotAvailability`
   (club/event). Club/Event bookings wrap the create in `DB::transaction` with
   `lockForUpdate()` on the package row so concurrent requests cannot oversell.
-- **Duplicate showtime rows**: `MovieController::payload()` keeps one entry per
-  start time per day (`->unique()`), because duplicated rows for the same slot
-  used to repeat the same time over and over in the customer dropdown. Any new
-  per-day time list must dedupe the same way.
-- **Video/trailer**: `Movie::videoUrl()` + `Movie::videoType()` run the source
-  through `App\Support\VideoEmbed`, which returns `TYPE_FILE` (native `<video>`)
-  or `TYPE_EMBED` (provider `<iframe>`). `resources/views/movies/show.blade.php`
-  branches on the type. Uploads need `upload_max_filesize`/`post_max_size` raised
-  in **three** places: `php.ini` (CLI/built-in server), `public/.user.ini`
-  (FPM/CGI), and `public/.htaccess` (mod_php ignores `.user.ini`).
-- **Home page** is data-driven: `HomeController` (invokable) feeds
-  `resources/views/home/index.blade.php` + `public/css/home.css`. `/home` no
-  longer serves `public/site/index.html`.
-
 - **Rolling schedule**: showtimes are stored per concrete date, so the public grid
   expires once the seeded range runs out. `showtimes:generate --prune` tops up
   `config('cinema.schedule_horizon_days')` days and is scheduled nightly at 02:00
@@ -281,5 +148,63 @@ Override with `MOVIE_VIDEO_MAX_KB` / `UPLOAD_MAX_MINUTES`. The Filament field ke
   non-local environments return 403.
 - Repeater state in tests is keyed by UUID, not numeric index.
 - `composer.json` pins `config.platform.php` to `8.3.31` so the lock resolves
-  Symfony 7.4 (PHP 8.3 compatible). Without it, `composer update` pulls
-  Symfony 8.x which needs PHP >= 8.4.1 and `composer install` fails on 8.3.
+  Symfony 7.4; without it `composer install` fails on PHP 8.3.
+
+## Data model (highlights)
+
+- `Genre`, `Package` (name, seats_count, includes), `Movie` (status
+  `available|coming_soon`, badge, poster gradients, accent_icon, release_date),
+  `movie_package` pivot carries the per-movie `price`.
+- `Showtime` — movie_id, day_of_week (0=Sunday..6=Saturday), start/end time, capacity.
+- `Booking` — `booking_ref` (`CP-`), show_date, seats, price, payment_status,
+  attendance_status. `GameBooking` (`GM-`), `ClubBooking` (`CL-`), `CafeBooking` (`CF-`).
+- `Game` + `GamePrice` (duration tiers) + `PlayTime`; `Tournament` +
+  `TournamentParticipant` + `TournamentMatch` (bracket built by `TournamentDraw`).
+- `Payment` (polymorphic `paymentable`), `TreasuryTransaction`
+  (direction in/out, category movie|game|club|cafe|…), `TreasuryClosing`.
+- `Setting` (currency, treasury opening balance, TV rotate/refresh seconds),
+  `Announcement`, `Video` (movie trailers/features, streamed via `MediaController`).
+
+## Tests
+
+- `tests/Feature/CinemaFlowTest.php` — public movies, booking validation, payload,
+  admin pages render.
+- `tests/Feature/GamesFlowTest.php` — public games, booking, draw bracket.
+- `tests/Feature/AdminConsoleTest.php` — login/roles, every admin GET page, scan
+  lookup, payment→treasury, refund, attendance gate, QR SVG, signed verify, daily
+  closing, TV screen, public booking QR URL.
+- `UserFactory` defaults to `role=admin`, `is_active=true`; use `->staff()` /
+  `->cashier()` states for permission tests.
+
+## Environment gotchas
+
+- The sandbox exports `APP_ENV`, `APP_KEY`, `DB_CONNECTION` into `$_SERVER`. Laravel's
+  env repository reads `$_SERVER` before `$_ENV`, so PHPUnit's `<env force="true">` alone
+  is not enough — `phpunit.xml` therefore also pins them with `<server ... force="true">`.
+  Without that, tests run as `APP_ENV=local`, CSRF is enforced and POST tests fail with 419.
+- Run the app with `php artisan serve --host=0.0.0.0 --port=12000` (log: `storage/logs/serve.log`);
+  `php-cli` may need reinstalling after an environment reset.
+
+## Public design system (approved)
+
+- Approved concept: **design 05 «زجاج ناعم» / Soft Glass** (`public/designs/05.html`).
+- Implemented as a CSS layer `public/css/cp-public.css` loaded after `movies.css` /
+  `games.css`: pastel gradient canvas, glass surfaces (`rgba(255,255,255,.72)` + blur),
+  pill nav/buttons, 22px cards, soft far shadows. Night mode flips to `#0b1020` glass.
+- TV screen: light by default, same tokens inline in `resources/views/tv/index.blade.php`.
+- `public/site/club.html` + `cafe.html`: appended `<style>` block marked
+  "Soft Glass — design 05".
+- `Movie::fallbackGradient()` returns a varied deep palette (not red-only) so placeholder
+  posters differ per movie.
+
+## TV lobby screen (`/tv`)
+
+- Layout: top bar (logo + brand, "now showing" pill, booking QR chip, theme/lang tools,
+  clock) → 3×2 programme grid → progress bar + page dots + range → "coming soon" marquee.
+- Cards come from Blade (`$movies` = available movies that have showtimes for `?day=N`);
+  JS keeps the rendered cards in an array and pages through them, `PER_PAGE = 6`,
+  rotation from `Setting::TV_ROTATE_SECONDS`, page reload from `TV_REFRESH_SECONDS`.
+- `TvController` also passes `$comingSoon` (status `coming_soon`, ordered by release date)
+  for the marquee. Poster hue is nudged per card so identical seeded reds still differ.
+- Dark is the default theme here (cinematic); the light variant reuses the Soft Glass
+  pastel tokens. Theme/lang controls carry `data-theme-set` so `cp-shell.js` handles them.

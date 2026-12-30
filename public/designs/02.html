@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — نيون سايبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#06060f;color:#e8ecff;font-family:Tajawal,sans-serif}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(700px 500px at 85% 0%,rgba(255,0,190,.22),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(0,229,255,.18),transparent 60%);pointer-events:none}
+.meta{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:12px 26px;background:rgba(6,6,15,.9);border-bottom:1px solid rgba(255,0,190,.3);font-size:12.5px}
+.meta b{font-family:Orbitron;font-size:18px;color:#00e5ff;text-shadow:0 0 14px #00e5ff}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 26px 60px;position:relative}
+.site{border:1px solid rgba(0,229,255,.25);border-radius:18px;overflow:hidden;background:rgba(10,10,26,.72);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,0,190,.15),0 40px 100px -50px #ff00be}
+.top{display:flex;align-items:center;gap:18px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-family:Orbitron;font-size:16px;letter-spacing:2px;background:linear-gradient(90deg,#00e5ff,#ff00be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:18px;margin-inline-start:auto;font-size:12px;color:#8ea0c9}
+.nav a{color:inherit;text-decoration:none}.nav a.on{color:#00e5ff;text-shadow:0 0 10px #00e5ff}
+.pill{margin-inline-start:14px;font-size:11px;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid #ff00be;color:#ff9be4;box-shadow:0 0 18px rgba(255,0,190,.4)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;padding:40px 30px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-family:Orbitron;font-size:9.5px;letter-spacing:3px;color:#00e5ff;border:1px solid rgba(0,229,255,.4);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:46px;line-height:1.15;font-weight:900;letter-spacing:-1.4px}
+h1 span{background:linear-gradient(90deg,#00e5ff,#ff00be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#93a3c9;font-size:13px;line-height:2;margin:16px 0 22px;max-width:36ch}
+.cta{display:flex;gap:10px}
+.btn{padding:12px 22px;border-radius:12px;font-size:12.5px;font-weight:800;border:1px solid transparent;background:linear-gradient(135deg,#ff00be,#7a00ff);color:#fff;box-shadow:0 12px 34px -14px #ff00be;cursor:pointer}
+.btn.ghost{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.45);color:#00e5ff;box-shadow:none}
+.art{border-radius:16px;border:1px solid rgba(0,229,255,.3);background:radial-gradient(circle at 50% 40%,rgba(0,229,255,.22),transparent 65%),#0a0a1c;display:grid;place-items:center;min-height:240px;position:relative;overflow:hidden}
+.art::after{content:'';position:absolute;inset:auto 0 0 0;height:60%;background:repeating-linear-gradient(90deg,rgba(0,229,255,.25) 0 1px,transparent 1px 22px);transform:perspective(200px) rotateX(60deg);opacity:.5}
+.art b{font-family:Orbitron;font-size:13px;letter-spacing:3px;color:#00e5ff;text-shadow:0 0 18px #00e5ff;z-index:1}
+.strip{display:flex;gap:8px;padding:0 30px 22px;flex-wrap:wrap}
+.strip i{font-style:normal;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#9db0d6}
+.strip i.on{background:linear-gradient(135deg,#00e5ff,#7a00ff);color:#fff;border-color:transparent;box-shadow:0 0 20px rgba(0,229,255,.5)}
+.sec{display:flex;align-items:center;gap:10px;padding:0 30px 16px;font-size:15px;font-weight:900}
+.sec s{text-decoration:none;color:#ff00be;font-family:Orbitron;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 30px 30px}
+.card{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:.2s}
+.poster{height:150px;display:grid;place-items:center;font-family:Orbitron;font-size:11px;letter-spacing:2px;color:#8ff6ff;background:linear-gradient(150deg,rgba(0,229,255,.18),rgba(255,0,190,.18))}
+.body{padding:12px 13px 14px}
+.body h3{font-size:13.5px;margin-bottom:5px}
+.body .m{font-size:10.5px;color:#8ea0c9}
+.times{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.times b{font-size:10.5px;font-family:Orbitron;padding:4px 7px;border-radius:6px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.35);color:#9ff3ff}
+.times b.hot{background:#ff00be;border-color:#ff00be;color:#fff;box-shadow:0 0 14px rgba(255,0,190,.6)}
+.tvlabel{margin:44px 0 12px;font-family:Orbitron;font-size:10px;letter-spacing:5px;color:#00e5ff}
+.tv{aspect-ratio:16/9;border-radius:18px;border:1px solid rgba(0,229,255,.3);background:rgba(8,8,20,.85);padding:24px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 80px rgba(0,229,255,.08)}
+.tvhead{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tvhead b{font-family:Orbitron;font-size:15px;letter-spacing:2px;background:linear-gradient(90deg,#00e5ff,#ff00be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tvhead .c{margin-inline-start:auto;font-family:Orbitron;font-size:24px;color:#00e5ff;text-shadow:0 0 18px #00e5ff}
+.now{font-size:10.5px;letter-spacing:4px;color:#ff9be4}
+.now b{color:#fff;letter-spacing:0;font-size:14px;margin-inline-start:8px}
+.tvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
+.tvc{border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);padding:10px;display:flex;flex-direction:column;gap:5px}
+.tvc .t{font-size:12px;font-weight:800}.tvc .s{font-size:9.5px;color:#8ea0c9}
+.tvc .tt{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tvc .tt i{font-style:normal;font-family:Orbitron;font-size:9px;color:#9ff3ff;border:1px solid rgba(0,229,255,.35);border-radius:5px;padding:2px 5px}
+</style></head><body>
+<div class="meta"><b>02</b><b style="font-family:Tajawal;font-size:14px;color:#e8ecff">نيون سايبر — Cyber Neon</b><span style="color:#8ea0c9">داكن + نيون بنفسجي/سماوي · زجاج ضبابي · إحساس تقني حديث</span></div>
+<div class="wrap">
+  <div class="site">
+    <div class="top"><div class="logo">CINEMA PLUS</div>
+      <div class="nav"><a class="on" href="#">الأفلام</a><a href="#">الألعاب</a><a href="#">النادي</a><a href="#">المقهى</a></div>
+      <span class="pill">احجز الآن</span></div>
+    <div class="hero">
+      <div><div class="tag">● LIVE SCHEDULE</div>
+        <h1>تجربة سينما<br><span>خارج الزمن</span></h1>
+        <p>شاشات 4K، صوت محيطي، وجدول عروض يتحدّث لحظيًا. احجز مقعدك وتابع حالتك برمز QR.</p>
+        <div class="cta"><button class="btn">ابدأ الحجز</button><button class="btn ghost">الجدول الكامل</button></div></div>
+      <div class="art"><b>NOW PLAYING</b></div>
+    </div>
+    <div class="strip"><i class="on">الأربعاء 23</i><i>الخميس 24</i><i>الجمعة 25</i><i>السبت 26</i><i>الأحد 27</i><i>الاثنين 28</i></div>
+    <div class="sec">قائمة الأفلام <s>09 MOVIES</s></div>
+    <div class="grid">
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>ظل المدينة</h3><div class="m">إثارة · 128 د · ★ 8.6</div><div class="times"><b>14:00</b><b class="hot">16:30</b><b>19:00</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>رحلة الصحراء</h3><div class="m">مغامرة · 142 د · ★ 8.1</div><div class="times"><b>14:00</b><b>16:30</b><b class="hot">19:00</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>النجم الأخير</h3><div class="m">خيال علمي · 155 د · ★ 9.0</div><div class="times"><b>16:30</b><b>19:00</b><b class="hot">21:30</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>قلوب حائرة</h3><div class="m">رومانسي · 112 د · ★ 7.4</div><div class="times"><b>14:00</b><b>19:00</b><b>21:30</b></div></div></div>
+    </div>
+  </div>
+  <div class="tvlabel">LOBBY SCREEN — شاشة العرض</div>
+  <div class="tv">
+    <div class="tvhead"><b>CINEMA PLUS</b><span style="font-size:11px;color:#8ea0c9">الأربعاء 23 ديسمبر</span><span class="c">19:42</span></div>
+    <div class="now">NOW SHOWING<b>ظل المدينة · 19:00</b></div>
+    <div class="tvgrid">
+      <div class="tvc"><div class="t">ظل المدينة</div><div class="s">إثارة · 128 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">رحلة الصحراء</div><div class="s">مغامرة · 142 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">النجم الأخير</div><div class="s">خيال علمي · 155 د</div><div class="tt"><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">قلوب حائرة</div><div class="s">رومانسي · 112 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+    </div>
+  </div>
+</div></body></html>

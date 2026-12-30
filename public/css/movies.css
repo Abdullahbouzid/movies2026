@@ -35,8 +35,6 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdr
 /* أزرار عامة */
 .btn{font-family:inherit;font-size:15px;font-weight:700;padding:14px 30px;border-radius:13px;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;transition:.25s;text-decoration:none}
 .btn-gold{background:linear-gradient(135deg,var(--gold),#8b1115);color:#fff;box-shadow:0 12px 32px -12px rgba(231,29,36,.85);position:relative;overflow:hidden}
-.btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 12px 32px -12px rgba(37,211,102,.75);text-decoration:none}
-.btn-whatsapp:hover{transform:translateY(-2px)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(231,29,36,.9)}
 .btn-gold::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 2.5s infinite;animation-delay:2s}
 .btn-gold:hover::before{animation-duration:.9s}
@@ -181,8 +179,6 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdr
 .showtimes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .no-times{font-size:12px;font-weight:700;color:#8e8e9e;background:var(--card-2);border:1px dashed var(--line);border-radius:9px;padding:7px 12px}
 .time{font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);color:#2c2c34;cursor:pointer;transition:.2s;direction:ltr}
-.time-full{opacity:.45;cursor:not-allowed;text-decoration:line-through}
-.time-full:hover{background:var(--card-2);border-color:var(--line);color:#2c2c34}
 .time:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(231,29,36,.8)}
 
 .card-footer{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -352,6 +348,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .total-row strong small{font-size:12px;font-weight:700}
 .submit-btn{width:100%;height:50px;font-size:14.5px;justify-content:center}
 
+<<<<<<< HEAD
 
 /* ═══════════════════════════════════════════════════
    نافذة الحجز — معالج بثلاث خطوات
@@ -409,6 +406,10 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 /* حالة النجاح — تذكرة QR */
 .success-state{padding:32px 20px 36px;text-align:center}
 .success-icon{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:grid;place-items:center;margin:0 auto 20px;color:#fff;box-shadow:0 16px 34px -12px rgba(22,163,74,.6);animation:popIn .45s cubic-bezier(.2,.9,.4,1.25)}
+=======
+.success-state{padding:30px 20px 34px;text-align:center}
+.success-icon{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#e71d24,#8b1115);display:grid;place-items:center;margin:0 auto 20px;color:#fff;box-shadow:0 15px 30px -10px rgba(231,29,36,.6);animation:popIn .4s cubic-bezier(.2,.9,.4,1.2)}
+>>>>>>> fb36200 (feat: add verification page for bookings with QR code display)
 @keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 .success-icon svg{width:36px;height:36px}
 .success-state h3{font-size:22px;font-weight:900;margin-bottom:10px;letter-spacing:-.5px}

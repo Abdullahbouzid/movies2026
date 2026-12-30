@@ -2,90 +2,54 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\BelongsToBranch;
-use App\Models\Concerns\HasBookingQr;
-use App\Models\Concerns\HasPaymentState;
+use App\Models\Concerns\HasPayments;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ClubBooking extends Model
 {
-    use BelongsToBranch;
-    use HasBookingQr;
-    use HasPaymentState;
+    use HasPayments;
 
     public const PAYMENT_PENDING = 'pending';
     public const PAYMENT_PAID = 'paid';
-
     public const ATTENDANCE_PENDING = 'pending';
     public const ATTENDANCE_ATTENDED = 'attended';
 
-    protected static function refPrefix(): string
-    {
-        return 'CL';
-    }
-
-    public static function branchService(): string
-    {
-        return 'club';
-    }
-
     protected $fillable = [
-        'booking_ref', 'branch_id', 'club_id', 'club_package_id', 'visit_date',
-        'package_name', 'start_time', 'end_time', 'people_count', 'price', 'qr_path',
-        'full_name', 'country_name', 'country_code', 'phone',
-        'whatsapp_country_code', 'whatsapp',
-        'payment_status', 'paid_at', 'attendance_status',
+        'booking_ref', 'activity', 'membership', 'price', 'full_name',
+        'country_name', 'country_code', 'phone', 'whatsapp_country_code', 'whatsapp',
+        'payment_status', 'attendance_status',
     ];
 
     protected $casts = [
-        'paid_at' => 'datetime',
-        'visit_date' => 'date',
         'price' => 'decimal:2',
-        'people_count' => 'integer',
     ];
 
-    public function branch(): BelongsTo
+    public static function generateRef(): string
     {
-        return $this->belongsTo(Branch::class);
+        return self::makeRef('CL-');
     }
 
-    public function club(): BelongsTo
+    public static function makeRef(string $prefix): string
     {
-        return $this->belongsTo(Club::class);
-    }
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-    public function package(): BelongsTo
-    {
-        return $this->belongsTo(ClubPackage::class, 'club_package_id');
-    }
+        do {
+            $ref = $prefix;
+            for ($i = 0; $i < 6; $i++) {
+                $ref .= $chars[random_int(0, strlen($chars) - 1)];
+            }
+        } while (self::where('booking_ref', $ref)->exists());
 
-    public function scopePaid($query)
-    {
-        return $query->where('payment_status', self::PAYMENT_PAID);
-    }
-
-    public function scopePending($query)
-    {
-        return $query->where('payment_status', self::PAYMENT_PENDING);
-    }
-
-    public function verifyUrl(): string
-    {
-        return route('clubs.verify', $this->booking_ref);
+        return $ref;
     }
 
     public function qrPayload(): string
     {
         return implode("\n", [
-            $this->booking_ref,
-            'Cinema Plus — Club Booking',
-            'Club: ' . ($this->club?->name ?? ''),
-            'Package: ' . $this->package_name,
-            'Date: ' . $this->visit_date?->format('Y-m-d'),
-            'Time: ' . substr((string) $this->start_time, 0, 5) . ' - ' . substr((string) $this->end_time, 0, 5),
-            'People: ' . $this->people_count,
-            'Total: ' . $this->price . ' LYD',
+            'Cinema Plus — Club Membership',
+            'Ref: ' . $this->booking_ref,
+            'Activity: ' . $this->activity,
+            'Membership: ' . ($this->membership ?: '—'),
             'Name: ' . $this->full_name,
             'Phone: ' . $this->country_code . $this->phone,
         ]);

@@ -7,7 +7,6 @@ use App\Models\Movie;
 use App\Models\Package;
 use App\Models\Showtime;
 use App\Models\User;
-use App\Support\PosterFactory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -17,18 +16,27 @@ class CinemaSeeder extends Seeder
     {
         User::query()->firstOrCreate(
             ['email' => 'admin@cinema.test'],
-            ['name' => 'مدير النظام', 'password' => Hash::make('password')],
+            [
+                'name' => 'مدير النظام',
+                'password' => Hash::make('password'),
+                'role' => User::ROLE_ADMIN,
+                'is_active' => true,
+            ],
         );
+
+        \App\Models\Setting::put(\App\Models\Setting::CURRENCY, 'د.ل');
+        \App\Models\Setting::put(\App\Models\Setting::TREASURY_OPENING_BALANCE, 0);
+        \App\Models\Setting::put(\App\Models\Setting::TV_ROTATE_SECONDS, 12);
 
         $packages = collect([
             ['name' => 'الباقة العادية', 'seats_count' => 1, 'includes' => 'مقعد عادي + تذكرة دخول واحدة'],
             ['name' => 'الباقة الذهبية', 'seats_count' => 2, 'includes' => 'مقعدان مريحان + فشار ومشروب لكل فرد'],
             ['name' => 'باقة VIP', 'seats_count' => 2, 'includes' => 'مقاعد VIP مريحة + مشروب وفشار + خدمة مميزة'],
-        ])->map(fn ($p) => Package::create($p));
+        ])->map(fn ($p) => Package::firstOrCreate(['name' => $p['name']], $p));
 
         $genreNames = ['أكشن', 'إثارة', 'خيال علمي', 'رومانسي', 'كوميدي', 'غموض', 'دراما', 'مغامرة', 'رسوم متحركة'];
         $genres = collect($genreNames)->mapWithKeys(
-            fn ($name) => [$name => Genre::create(['name' => $name])]
+            fn ($name) => [$name => Genre::firstOrCreate(['name' => $name])]
         );
 
         $movies = [
@@ -58,7 +66,7 @@ class CinemaSeeder extends Seeder
         ];
 
         foreach ($movies as $i => $data) {
-            $movie = Movie::create([
+            $movie = Movie::updateOrCreate(['name' => $data['name']], [
                 'name' => $data['name'],
                 'genre_id' => $genres[$data['genre']]->id,
                 'description' => 'وصف تجريبي لفيلم «' . $data['name'] . '» — تجربة سينمائية مميزة على شاشات سينما بلاس.',
@@ -72,33 +80,29 @@ class CinemaSeeder extends Seeder
                 'poster_to' => $data['g2'],
                 'accent_icon' => $data['icon'] ?? null,
                 'release_date' => isset($data['release']) ? \Illuminate\Support\Carbon::parse($data['release']) : now()->subDays(10),
-                'image' => 'movies/movie-' . ($i + 1) . '.jpg',
+                
             ]);
 
-            PosterFactory::make($movie->image, $data['g1'], $data['g2']);
-
             foreach ($packages as $pi => $package) {
-                $movie->packages()->attach($package->id, [
-                    'price' => $data['base'] + ($pi * 25),
+                $movie->packages()->syncWithoutDetaching([
+                    $package->id => ['price' => $data['base'] + ($pi * 25)],
                 ]);
             }
 
             if ($data['status'] === 'available') {
-                // Dated showtimes covering the configured rolling horizon so the
-                // public week grid is never empty; `showtimes:generate` keeps it topped up.
-                $horizon = max(6, (int) config('cinema.schedule_horizon_days', 14));
-                foreach (range(0, $horizon - 1) as $offset) {
-                    $date = now()->addDays($offset);
-
-                    foreach ($timePool as $ti => $t) {
-                        Showtime::create([
-                            'movie_id' => $movie->id,
-                            'show_date' => $date->toDateString(),
-                            'day_of_week' => $date->dayOfWeek,
-                            'start_time' => $t[0],
-                            'end_time' => $t[1],
-                            'seats_capacity' => 40 + (($i + $ti) % 4) * 20,
-                        ]);
+                foreach (range(0, 6) as $day) {
+                    foreach ($timePool as $t) {
+                        Showtime::firstOrCreate(
+                            [
+                                'movie_id' => $movie->id,
+                                'day_of_week' => $day,
+                                'start_time' => $t[0],
+                            ],
+                            [
+                                'end_time' => $t[1],
+                                'capacity' => 120,
+                            ],
+                        );
                     }
                 }
             }

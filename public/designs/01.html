@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 — سينما نوار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0b0c;color:#efe7d8;font-family:Tajawal,sans-serif}
+.meta{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:12px 26px;background:#111;border-bottom:1px solid #2a2418;font-size:12.5px}
+.meta b{font-family:'Playfair Display',serif;font-size:19px;color:#d4af37;letter-spacing:.5px}
+.meta span{color:#8b8272}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 26px 60px}
+/* website */
+.site{border:1px solid #2a2418;border-radius:4px;overflow:hidden;background:#0d0d0e;box-shadow:0 40px 90px -60px #000}
+.top{display:flex;align-items:center;gap:20px;padding:18px 26px;border-bottom:1px solid #241f16}
+.logo{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:3px;color:#d4af37}
+.logo small{display:block;font-family:Tajawal;font-size:9px;letter-spacing:5px;color:#7d7461}
+.nav{display:flex;gap:20px;margin-inline-start:auto;font-size:12.5px;color:#a89c85}
+.nav a{color:inherit;text-decoration:none}.nav a.on{color:#d4af37;border-bottom:1px solid #d4af37;padding-bottom:3px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border-bottom:1px solid #241f16}
+.hero-txt{padding:52px 44px}
+.kicker{font-size:10px;letter-spacing:6px;color:#8a7f68;margin-bottom:18px}
+h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.12;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;color:#d4af37;display:block}
+.hero p{color:#9a917f;font-size:13.5px;line-height:2;margin:20px 0 26px;max-width:34ch}
+.cta{display:flex;gap:10px}
+.btn{padding:13px 26px;font-size:12.5px;font-weight:700;border:1px solid #d4af37;background:#d4af37;color:#0b0b0c;letter-spacing:1px}
+.btn.ghost{background:none;color:#d4af37}
+.hero-art{background:linear-gradient(160deg,#1c1508,#0b0b0c 60%),radial-gradient(circle at 70% 30%,#3a2a0d,transparent 60%);display:grid;place-items:center;border-inline-start:1px solid #241f16}
+.reel{width:120px;height:170px;border:1px solid #d4af37;display:grid;place-items:center;color:#d4af37;font-family:'Playfair Display',serif;font-size:12px;letter-spacing:2px;text-align:center;line-height:1.8}
+.rail{display:flex;gap:0;border-bottom:1px solid #241f16}
+.rail div{flex:1;padding:14px 8px;text-align:center;font-size:11px;color:#8a7f68;border-inline-end:1px solid #241f16;letter-spacing:1px}
+.rail div:last-child{border:none}
+.movies{padding:34px 26px}
+.sec{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.sec h2{font-family:'Playfair Display',serif;font-size:23px;letter-spacing:.5px}
+.sec span{font-size:11px;color:#7d7461;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid #241f16;background:#101011}
+.poster{height:170px;background:linear-gradient(150deg,#2a1f0c,#101011);display:grid;place-items:center;color:#6d6350;font-size:30px}
+.body{padding:12px 13px 15px}
+.body h3{font-size:14px;margin-bottom:6px}
+.body .m{font-size:10.5px;color:#8a7f68;letter-spacing:.5px}
+.times{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.times b{font-size:10.5px;padding:4px 8px;border:1px solid #3a3221;color:#d4af37;font-weight:700}
+.times b.hot{background:#d4af37;color:#0b0b0c;border-color:#d4af37}
+/* tv */
+.tvlabel{margin:46px 0 12px;font-size:11px;letter-spacing:6px;color:#8a7f68}
+.tv{aspect-ratio:16/9;border:1px solid #2a2418;background:#0a0a0b;padding:26px 32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.tv::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.tvhead{display:flex;align-items:center;gap:16px;border-bottom:1px solid #241f16;padding-bottom:12px}
+.tvhead .l{font-family:'Playfair Display',serif;color:#d4af37;font-size:18px;letter-spacing:3px}
+.tvhead .r{margin-inline-start:auto;font-size:26px;font-family:'Playfair Display',serif;color:#d4af37}
+.now{font-size:11px;letter-spacing:5px;color:#8a7f68}
+.now b{color:#efe7d8;letter-spacing:0;font-size:15px;margin-inline-start:10px}
+.tvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+.tvc{border:1px solid #241f16;padding:10px;display:flex;flex-direction:column;gap:6px}
+.tvc .t{font-size:12.5px;font-weight:700}
+.tvc .s{font-size:10px;color:#8a7f68}
+.tvc .tt{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tvc .tt i{font-style:normal;font-size:10px;color:#d4af37;border:1px solid #3a3221;padding:2px 5px}
+</style></head><body>
+<div class="meta"><b>01</b><b style="color:#efe7d8;font-family:Tajawal;font-size:14px">سينما نوار — Noir &amp; Gold</b><span>أسود + ذهبي · خط عرض كلاسيكي · إحساس صالة سينما قديمة</span></div>
+<div class="wrap">
+  <div class="site">
+    <div class="top">
+      <div class="logo">CINEMA PLUS<small>سينما بلاس</small></div>
+      <div class="nav"><a class="on" href="#">الأفلام</a><a href="#">الألعاب</a><a href="#">النادي</a><a href="#">المقهى</a><a href="#">حجز</a></div>
+    </div>
+    <div class="hero">
+      <div class="hero-txt">
+        <div class="kicker">عروض هذا الأسبوع</div>
+        <h1>الليلة<em>على الشاشة الكبيرة</em></h1>
+        <p>تسع أفلام، سبعة أيام، وثلاث قاعات. اختر ليلتك من الجدول، واحجز مقعدك في أقل من دقيقة.</p>
+        <div class="cta"><button class="btn">احجز تذكرتك</button><button class="btn ghost">تصفّح الأفلام</button></div>
+      </div>
+      <div class="hero-art"><div class="reel">ظل<br>المدينة<br>NOW</div></div>
+    </div>
+    <div class="rail"><div>الأربعاء 23</div><div>الخميس 24</div><div>الجمعة 25</div><div>السبت 26</div><div>الأحد 27</div><div>الاثنين 28</div><div>الثلاثاء 29</div></div>
+    <div class="movies">
+      <div class="sec"><h2>قائمة الأفلام</h2><span>9 أفلام معروضة</span></div>
+      <div class="grid">
+        <div class="card"><div class="poster">▣</div><div class="body"><h3>ظل المدينة</h3><div class="m">إثارة · 128 د · ★ 8.6</div><div class="times"><b>14:00</b><b class="hot">16:30</b><b>19:00</b><b>21:30</b></div></div></div>
+        <div class="card"><div class="poster">▣</div><div class="body"><h3>رحلة الصحراء</h3><div class="m">مغامرة · 142 د · ★ 8.1</div><div class="times"><b>14:00</b><b>16:30</b><b class="hot">19:00</b><b>21:30</b></div></div></div>
+        <div class="card"><div class="poster">▣</div><div class="body"><h3>النجم الأخير</h3><div class="m">خيال علمي · 155 د · ★ 9.0</div><div class="times"><b>14:00</b><b>16:30</b><b>19:00</b><b class="hot">21:30</b></div></div></div>
+        <div class="card"><div class="poster">▣</div><div class="body"><h3>قلوب حائرة</h3><div class="m">رومانسي · 112 د · ★ 7.4</div><div class="times"><b>14:00</b><b>16:30</b><b>19:00</b><b>21:30</b></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tvlabel">شاشة العرض — LOBBY SCREEN</div>
+  <div class="tv">
+    <div class="tvhead"><div class="l">CINEMA PLUS</div><div style="font-size:12px;color:#8a7f68">الأربعاء 23 ديسمبر</div><div class="r">19:42</div></div>
+    <div class="now">يُعرض الآن<b>ظل المدينة · 19:00</b></div>
+    <div class="tvgrid">
+      <div class="tvc"><div class="t">ظل المدينة</div><div class="s">إثارة · 128 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">رحلة الصحراء</div><div class="s">مغامرة · 142 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">النجم الأخير</div><div class="s">خيال علمي · 155 د</div><div class="tt"><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">قلوب حائرة</div><div class="s">رومانسي · 112 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+    </div>
+  </div>
+</div></body></html>

@@ -1,6 +1,2 @@
 User-agent: *
-Disallow: /tickets/
-Disallow: /verify/
-Disallow: /admin
-
-Allow: /
+Disallow:

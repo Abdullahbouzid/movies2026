@@ -1,37 +1,44 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>سينما بلاس | الأفلام</title>
-@include('partials.meta', [
-    'title' => 'سينما بلاس | الأفلام وأوقات العرض',
-    'description' => 'احجز تذاكر أفلام سينما بلاس: قائمة الأفلام الحالية والقادمة، أوقات العرض اليومية، وباقات التذاكر العادية وVIP مع تأكيد فوري ورمز QR للدخول.',
-])
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="@versioned('css/movies.css')">
-<link rel="stylesheet" href="@versioned('css/hero-showcase.css')">
+<link rel="stylesheet" href="{{ asset('css/movies.css') }}">
+<link rel="stylesheet" href="{{ asset('css/cp-public.css') }}">
+<script>
+  (function(){var t=localStorage.getItem('cp-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();
+</script>
 </head>
 <body data-page="movies">
 
 <header>
   <div class="container nav">
     <a class="logo" href="{{ route('site.home') }}">
-      <img src="{{ asset('logonew1.png') }}" alt="سينما بلاس" width="150" height="50">
+      <img src="{{ asset('logonew1.png') }}" alt="{{ __('ui.brand') }}" width="150" height="50">
     </a>
     <nav class="links" id="mainNav">
-      <a href="{{ route('site.home') }}">الرئيسية</a>
-      <a href="{{ route('movies.index') }}" class="active">الأفلام</a>
-      <a href="{{ route('site.games') }}">صالة الألعاب</a>
-      <a href="{{ route('site.club') }}">النادي الاجتماعي</a>
-      <a href="{{ route('site.cafe') }}">حجز مناسبات داخل مقهى الكلية</a>
+      <a href="{{ route('site.home') }}">{{ __('ui.site_home') }}</a>
+      <a href="{{ route('movies.index') }}" class="active">{{ __('ui.site_movies') }}</a>
+      <a href="{{ route('site.games') }}" class="">{{ __('ui.site_games') }}</a>
+      <a href="{{ route('site.club') }}">{{ __('ui.site_club') }}</a>
+      <a href="{{ route('site.cafe') }}">{{ __('ui.site_cafe') }}</a>
     </nav>
-    <div style="display:flex;gap:9px;align-items:center">
-      <a class="btn-login" href="/admin" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">لوحة التحكم</a>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+    <div class="nav-tools">
+      <div class="cp-seg" role="group" aria-label="{{ __('ui.theme_toggle') }}">
+        <button type="button" data-theme-set="light" title="{{ __('ui.theme_day') }}">☀</button>
+        <button type="button" data-theme-set="dark" title="{{ __('ui.theme_night') }}">☾</button>
+      </div>
+      <div class="cp-seg">
+        <a href="{{ route('locale.switch', ['locale' => 'ar', 'to' => url()->current()]) }}" class="{{ app()->getLocale() === 'ar' ? 'on' : '' }}">AR</a>
+        <a href="{{ route('locale.switch', ['locale' => 'en', 'to' => url()->current()]) }}" class="{{ app()->getLocale() === 'en' ? 'on' : '' }}">EN</a>
+      </div>
+      <a class="btn-login" href="/admin" target="_blank">{{ __('ui.brand_sub') }}</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
@@ -42,7 +49,7 @@
 
   <!-- ════════ HERO ════════ -->
   <section class="hero container">
-    <div class="hero-card">
+    <div data-no-i18n class="hero-card">
       <div class="hero-bg-anim"></div>
       <div class="hero-particles" id="heroParticles"></div>
 
@@ -79,16 +86,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ════════ SHOWCASE ════════ -->
-  <div class="container">
-    @include('partials.hero-showcase', [
-      'slides' => $showcase,
-      'accent' => '#e71d24',
-      'label' => 'في صالاتنا الآن',
-      'heading' => 'أفلام تُعرض هذا الأسبوع',
-    ])
-  </div>
 
   <!-- ════════ TICKER ════════ -->
   <div class="ticker">
@@ -227,9 +224,9 @@
 
 <!-- ════════ نافذة الحجز ════════ -->
 <div class="modal-overlay" id="bookingModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
     <div class="modal-header">
-      <button class="modal-close" type="button" onclick="closeBooking()" aria-label="إغلاق">×</button>
+      <button class="modal-close" onclick="closeBooking()" aria-label="إغلاق">×</button>
       <div class="modal-poster" id="modalPoster"></div>
       <div class="modal-title-wrap">
         <h3 id="modalTitle">—</h3>
@@ -238,6 +235,7 @@
       </div>
     </div>
 
+<<<<<<< HEAD
     <!-- شريط الخطوات -->
     <ol class="steps" id="bookingSteps">
       <li class="step is-active" data-step="1">
@@ -254,32 +252,46 @@
       </li>
     </ol>
 
+=======
+>>>>>>> fb36200 (feat: add verification page for bookings with QR code display)
     <div class="modal-body" id="modalBody">
+      <div class="ticket-tabs" id="ticketTabs"></div>
+
+      <div class="vip-perks" id="vipPerks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>تذكرة VIP تشمل المشروبات والفشار مجانًا 🍿🥤</span>
+      </div>
+
       <form id="bookingForm" onsubmit="submitBooking(event)" novalidate>
 
-        <!-- ── الخطوة ١: اختيار التذكرة ── -->
-        <section class="step-panel is-active" data-panel="1">
-          <div class="field-modal movie-field">
-            <label for="modalMovie">اختر الفيلم <span class="req">*</span></label>
-            <select id="modalMovie" onchange="onMovieChange()" required></select>
-          </div>
+        <div class="field-modal movie-field">
+          <label>اختر الفيلم <span class="req">*</span></label>
+          <select id="modalMovie" onchange="onMovieChange()" required></select>
+        </div>
 
+<<<<<<< HEAD
           <div class="field-modal">
             <label for="modalShowtime">وقت العرض <span class="req">*</span></label>
             <select id="modalShowtime" onchange="onShowtimeChange(this)" required></select>
           </div>
+=======
+        <div class="field-modal">
+          <label>وقت العرض <span class="req">*</span></label>
+          <select id="modalShowtime" required></select>
+        </div>
+>>>>>>> fb36200 (feat: add verification page for bookings with QR code display)
 
-          <div class="section-label">
-            <span>نوع التذكرة</span>
-            <small>اختر الباقة المناسبة</small>
-          </div>
-          <div class="ticket-tabs" id="ticketTabs"></div>
+        <div class="field-modal">
+          <label>الاسم الثلاثي <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="مثال: محمد أحمد العلي" required>
+        </div>
 
-          <div class="vip-perks" id="vipPerks">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>تذكرة VIP تشمل المشروبات والفشار مجانًا 🍿🥤</span>
-          </div>
+        <div class="field-modal">
+          <label>تاريخ الميلاد <span class="req">*</span></label>
+          <input type="date" id="birthdate" required>
+        </div>
 
+<<<<<<< HEAD
           <div class="booking-summary" id="bookingSummary">
             <div class="bs-item">
               <span class="bs-label">الفيلم</span>
@@ -326,62 +338,45 @@
                 <div class="country-dropdown"><div class="country-search-wrap"><input type="text" class="country-search" placeholder="ابحث بالاسم أو الرمز +218" oninput="filterCountryList(this, 'phoneCountryList')"></div><div class="country-list" id="phoneCountryList"></div></div>
               </div>
               <input type="tel" id="phoneNumber" placeholder="91 345 6789" autocomplete="tel" required>
+=======
+        <div class="field-modal">
+          <label>رقم الهاتف <span class="req">*</span></label>
+          <div class="phone-input">
+            <div class="country-select" id="phoneCountrySelect">
+              <button type="button" class="country-btn" onclick="toggleCountryDropdown('phoneCountrySelect')">
+                <span class="flag">🇱🇾</span><span class="code-text">{{ config('cinema.default_country') }}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="country-dropdown"><div class="country-search-wrap"><input type="text" class="country-search" placeholder="ابحث بالاسم أو الرمز +218" oninput="filterCountryList(this, 'phoneCountryList')"></div><div class="country-list" id="phoneCountryList"></div></div>
+>>>>>>> fb36200 (feat: add verification page for bookings with QR code display)
             </div>
+            <input type="tel" id="phoneNumber" placeholder="91 345 6789" required>
           </div>
+        </div>
 
-          <div class="field-modal">
-            <label for="whatsappNumber">رقم الواتساب <span class="req">*</span></label>
-            <div class="phone-input">
-              <div class="country-select" id="whatsappCountrySelect">
-                <button type="button" class="country-btn" onclick="toggleCountryDropdown('whatsappCountrySelect')">
-                  <span class="flag">🇱🇾</span><span class="code-text">{{ config('cinema.default_country') }}</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div class="country-dropdown"><div class="country-search-wrap"><input type="text" class="country-search" placeholder="ابحث بالاسم أو الرمز +218" oninput="filterCountryList(this, 'whatsappCountryList')"></div><div class="country-list" id="whatsappCountryList"></div></div>
-              </div>
-              <input type="tel" id="whatsappNumber" placeholder="91 345 6789" required>
+        <div class="field-modal">
+          <label>رقم الواتساب <span class="req">*</span></label>
+          <div class="phone-input">
+            <div class="country-select" id="whatsappCountrySelect">
+              <button type="button" class="country-btn" onclick="toggleCountryDropdown('whatsappCountrySelect')">
+                <span class="flag">🇱🇾</span><span class="code-text">{{ config('cinema.default_country') }}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="country-dropdown"><div class="country-search-wrap"><input type="text" class="country-search" placeholder="ابحث بالاسم أو الرمز +218" oninput="filterCountryList(this, 'whatsappCountryList')"></div><div class="country-list" id="whatsappCountryList"></div></div>
             </div>
+            <input type="tel" id="whatsappNumber" placeholder="91 345 6789" required>
           </div>
+        </div>
 
-          <label class="same-phone">
-            <input type="checkbox" id="sameAsPhone" onchange="copyPhoneToWhatsapp(this)">
-            <span>رقم الواتساب نفسه رقم الهاتف</span>
-          </label>
+        <div class="total-row">
+          <span class="total-label">المجموع الكلي<small id="totalSubLabel"></small></span>
+          <strong id="totalPrice">— <small>﷼</small></strong>
+        </div>
 
-          <div class="step-nav step-nav-split">
-            <button type="button" class="btn btn-ghost step-back" data-goto="1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              رجوع
-            </button>
-            <button type="button" class="btn btn-gold step-next" data-goto="3">مراجعة الحجز</button>
-          </div>
-        </section>
-
-        <!-- ── الخطوة ٣: المراجعة والتأكيد ── -->
-        <section class="step-panel" data-panel="3">
-          <div class="review-card" id="reviewCard"></div>
-
-          <div class="total-row">
-            <span class="total-label">المجموع الكلي<small id="totalSubLabel"></small></span>
-            <strong id="totalPrice">— <small>د.ل</small></strong>
-          </div>
-
-          <p class="review-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            الدفع عند الحضور. سيصلك رمز QR لتأكيد الحجز.
-          </p>
-
-          <div class="step-nav step-nav-split">
-            <button type="button" class="btn btn-ghost step-back" data-goto="2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              رجوع
-            </button>
-            <button type="submit" class="btn btn-gold submit-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              تأكيد الحجز
-            </button>
-          </div>
-        </section>
+        <button type="submit" class="btn btn-gold submit-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          تأكيد الحجز
+        </button>
       </form>
     </div>
 
@@ -390,7 +385,7 @@
       <div class="success-state">
         <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3>تم تأكيد الحجز بنجاح!</h3>
-        <p id="successMessage">احفظ رقم الحجز أو أرسل التذكرة على واتساب — وسيتم التواصل معك لتأكيد الدفع.</p>
+        <p id="successMessage">سيتم إرسال تفاصيل التذكرة إلى رقم الواتساب المُدخل.</p>
         <div class="qr-ticket">
           <div class="qr-ticket-header"><span>رقم الحجز</span><strong id="bookingRef">CP-000000</strong></div>
           <div class="qr-ticket-body"><img id="qrImage" alt="رمز QR" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='%23f4f4f6'/></svg>"></div>
@@ -402,7 +397,6 @@
           </div>
         </div>
         <a class="btn btn-ghost" id="ticketLink" href="#" style="width:100%;justify-content:center;margin-bottom:10px">عرض التذكرة / طباعة</a>
-        <a class="btn btn-whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-bottom:10px;display:none">إرسال التذكرة على واتساب</a>
         <button type="button" class="btn btn-gold" onclick="closeBooking()">تم، حفظت التذكرة</button>
       </div>
     </div>
@@ -412,7 +406,8 @@
 <script>
 window.CINEMA = @json($payload);
 </script>
-<script src="@versioned('js/hero-showcase.js')"></script>
-<script src="@versioned('js/movies.js')"></script>
+<script src="{{ asset('js/movies.js') }}"></script>
+<script src="{{ asset('js/cp-shell.js') }}"></script>
+<script src="{{ asset('js/cp-i18n.js') }}" defer></script>
 </body>
 </html>

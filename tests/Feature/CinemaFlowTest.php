@@ -25,9 +25,7 @@ class CinemaFlowTest extends TestCase
         ]);
         $movie->packages()->attach($package->id, ['price' => 35]);
         $showtime = Showtime::create([
-            'movie_id' => $movie->id,
-            'show_date' => now()->toDateString(),
-            'day_of_week' => now()->dayOfWeek,
+            'movie_id' => $movie->id, 'day_of_week' => now()->dayOfWeek,
             'start_time' => '11:30', 'end_time' => '13:50',
         ]);
 
@@ -172,15 +170,16 @@ class CinemaFlowTest extends TestCase
         ['movie' => $movie, 'package' => $package] = $this->seedMinimal();
         $user = User::factory()->create();
 
-        $this->actingAs($user);
+        $this->actingAs($user)
+            ->get("/admin/movies/{$movie->id}/edit")
+            ->assertOk()
+            ->assertSee('فيلم تجريبي')
+            ->assertSee('name="prices[' . $package->id . ']"', false)
+            ->assertSee('value="35"', false);
+    }
 
-        $component = \Livewire\Livewire::test(\App\Filament\Resources\Movies\Pages\EditMovie::class, ['record' => $movie->id])
-            ->assertFormSet(['name' => 'فيلم تجريبي']);
-
-        $rows = $component->get('data.package_prices');
-
-        $this->assertCount(1, $rows);
-        $this->assertSame($package->id, (int) reset($rows)['package_id']);
-        $this->assertSame(35.0, (float) reset($rows)['price']);
+    public function test_guest_is_redirected_to_admin_login(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
     }
 }

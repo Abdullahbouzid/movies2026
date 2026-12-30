@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE', 'Africa/Tripoli'),
+    'timezone' => 'UTC',
 
     /*
     |--------------------------------------------------------------------------

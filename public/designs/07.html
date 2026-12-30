@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 — مودرن بولد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;color:#111;font-family:Tajawal,sans-serif}
+.meta{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:11px 26px;background:#e30613;color:#fff;font-size:12.5px}
+.meta b{font-family:'Space Grotesk';font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 60px}
+.site{border-radius:26px;overflow:hidden;border:2px solid #111;background:#fff}
+.top{display:flex;align-items:center;gap:14px;padding:16px 22px;background:#111;color:#fff}
+.logo{font-family:'Space Grotesk';font-size:16px;font-weight:700;letter-spacing:-.5px}
+.logo em{font-style:normal;color:#ff5a5f}
+.nav{display:flex;gap:8px;margin-inline-start:auto}
+.nav a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px}
+.nav a.on{background:#fff;color:#111}
+.cta-sm{font-size:12px;font-weight:900;padding:9px 16px;border-radius:999px;background:#e30613;color:#fff;border:none;cursor:pointer}
+.hero{padding:34px 26px 26px;background:#fff}
+.row{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
+.kick{display:inline-block;font-family:'Space Grotesk';font-size:10px;font-weight:700;letter-spacing:2px;background:#111;color:#fff;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:62px;line-height:.98;font-weight:900;letter-spacing:-3px}
+h1 span{color:#e30613}
+h1 u{text-decoration:none;background:#ffe14d;padding:0 6px;border-radius:8px}
+.hero p{font-size:13.5px;line-height:1.95;color:#555;margin:16px 0 20px;max-width:36ch}
+.cta{display:flex;gap:10px}
+.btn{font-size:13px;font-weight:900;padding:14px 26px;border-radius:999px;background:#e30613;color:#fff;border:2px solid #e30613;cursor:pointer}
+.btn.ghost{background:#fff;color:#111;border-color:#111}
+.stats{display:flex;gap:8px;margin-top:22px}
+.stats div{flex:1;border:2px solid #111;border-radius:16px;padding:10px 12px;text-align:center}
+.stats b{display:block;font-family:'Space Grotesk';font-size:22px;font-weight:700;letter-spacing:-1px}
+.stats span{font-size:10px;font-weight:800;color:#666}
+.hero-art{border-radius:24px;background:#e30613;padding:18px;display:grid;gap:10px;border:2px solid #111;transform:rotate(-1.2deg)}
+.hero-art .pill{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:13px}
+.hero-art .pill i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#ffe14d;display:grid;place-items:center;font-family:'Space Grotesk';font-size:12px}
+.hero-art .big{background:#111;color:#fff;border-radius:14px;padding:16px;font-family:'Space Grotesk';font-size:30px;font-weight:700;letter-spacing:-1.5px;line-height:1}
+.hero-art .big small{display:block;font-family:Tajawal;font-size:10.5px;font-weight:700;letter-spacing:0;color:#bbb;margin-top:6px}
+.days{display:flex;gap:8px;padding:6px 26px 22px;flex-wrap:wrap}
+.days b{font-size:12px;font-weight:900;padding:9px 16px;border-radius:999px;border:2px solid #111;background:#fff;color:#111}
+.days b.on{background:#111;color:#fff}
+.sec{display:flex;align-items:center;gap:10px;padding:0 26px 14px}
+.sec h2{font-size:20px;font-weight:900;letter-spacing:-.8px}
+.sec span{margin-inline-start:auto;font-family:'Space Grotesk';font-size:11px;font-weight:700;color:#e30613}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 26px 28px}
+.card{border:2px solid #111;border-radius:20px;overflow:hidden;background:#fff}
+.poster{height:126px;background:#ffe14d;display:grid;place-items:center;font-family:'Space Grotesk';font-size:11px;font-weight:700;letter-spacing:2px;color:#111;border-bottom:2px solid #111}
+.card:nth-child(2n) .poster{background:#d9e8ff}
+.card:nth-child(3n) .poster{background:#ffd7d9}
+.body{padding:12px 13px 14px}
+.body h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.body .m{font-size:10.5px;font-weight:700;color:#666}
+.times{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.times b{font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;background:#f1f1f1;color:#111}
+.times b.hot{background:#e30613;color:#fff}
+.tvlabel{margin:38px 0 12px;font-family:'Space Grotesk';font-size:10px;font-weight:700;letter-spacing:4px;color:#666}
+.tv{aspect-ratio:16/9;border:2px solid #111;border-radius:26px;overflow:hidden;background:#111;color:#fff;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.tvhead{display:flex;align-items:center;gap:14px}
+.tvhead b{font-family:'Space Grotesk';font-size:15px;font-weight:700}
+.tvhead b em{font-style:normal;color:#ff5a5f}
+.tvhead span{font-size:11px;color:#999;font-weight:700}
+.tvhead .c{margin-inline-start:auto;font-family:'Space Grotesk';font-size:28px;font-weight:700;letter-spacing:-1.5px}
+.now{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:900}
+.now em{font-style:normal;background:#e30613;padding:5px 10px;border-radius:999px}
+.tvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
+.tvc{background:#1c1c1c;border-radius:16px;padding:11px;display:flex;flex-direction:column;gap:5px}
+.tvc .t{font-size:12.5px;font-weight:900}
+.tvc .s{font-size:9.5px;color:#999;font-weight:700}
+.tvc .tt{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tvc .tt i{font-style:normal;font-size:9.5px;font-weight:900;background:#fff;color:#111;padding:3px 7px;border-radius:999px}
+</style></head><body>
+<div class="meta"><b>07</b><b style="font-family:Tajawal;font-size:14px;color:#fff">مودرن بولد — Bold Modern</b><span style="color:#ffd9db">أبيض + أحمر قوي · حدود سميكة · أرقام ضخمة · جريء وشبابي</span></div>
+<div class="wrap">
+  <div class="site">
+    <div class="top"><div class="logo">Cinema<em>+</em>Plus</div>
+      <div class="nav"><a class="on" href="#">الأفلام</a><a href="#">الألعاب</a><a href="#">النادي</a><a href="#">المقهى</a></div>
+      <button class="cta-sm">احجز الآن</button></div>
+    <div class="hero">
+      <div class="row">
+        <div><span class="kick">عروض الأسبوع · 9 أفلام</span>
+          <h1>فيلمك <span>الليلة</span><br><u>بمقعدك</u> المفضل</h1>
+          <p>احجز في 30 ثانية: اختر الفيلم، الوقت، والمقاعد. الدفع في الصالة أو أونلاين، والتذكرة برمز QR.</p>
+          <div class="cta"><button class="btn">احجز تذكرتك</button><button class="btn ghost">تصفّح الأفلام</button></div>
+          <div class="stats"><div><b>9</b><span>أفلام</span></div><div><b>3</b><span>قاعات</span></div><div><b>504+</b><span>عرض</span></div></div>
+        </div>
+        <div class="hero-art">
+          <div class="pill"><i>01</i> ظل المدينة · 19:00</div>
+          <div class="big">16:30<small>أقرب عرض متاح اليوم</small></div>
+          <div class="pill"><i>02</i> النجم الأخير · 21:30</div>
+        </div>
+      </div>
+    </div>
+    <div class="days"><b class="on">الأربعاء 23</b><b>الخميس 24</b><b>الجمعة 25</b><b>السبت 26</b><b>الأحد 27</b></div>
+    <div class="sec"><h2>قائمة الأفلام</h2><span>SHOWTIMES</span></div>
+    <div class="grid">
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>ظل المدينة</h3><div class="m">إثارة · 128 د · ★ 8.6</div><div class="times"><b>14:00</b><b class="hot">16:30</b><b>19:00</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>رحلة الصحراء</h3><div class="m">مغامرة · 142 د · ★ 8.1</div><div class="times"><b>14:00</b><b>16:30</b><b class="hot">19:00</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>النجم الأخير</h3><div class="m">خيال علمي · 155 د · ★ 9.0</div><div class="times"><b>16:30</b><b>19:00</b><b class="hot">21:30</b></div></div></div>
+      <div class="card"><div class="poster">POSTER</div><div class="body"><h3>قلوب حائرة</h3><div class="m">رومانسي · 112 د · ★ 7.4</div><div class="times"><b>14:00</b><b>19:00</b><b>21:30</b></div></div></div>
+    </div>
+  </div>
+  <div class="tvlabel">LOBBY SCREEN / شاشة العرض</div>
+  <div class="tv">
+    <div class="tvhead"><b>Cinema<em>+</em>Plus</b><span>الأربعاء 23 ديسمبر</span><span class="c">19:42</span></div>
+    <div class="now"><em>NOW</em> ظل المدينة · 19:00</div>
+    <div class="tvgrid">
+      <div class="tvc"><div class="t">ظل المدينة</div><div class="s">إثارة · 128 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">رحلة الصحراء</div><div class="s">مغامرة · 142 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">النجم الأخير</div><div class="s">خيال علمي · 155 د</div><div class="tt"><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">قلوب حائرة</div><div class="s">رومانسي · 112 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+    </div>
+  </div>
+</div></body></html>

@@ -2,26 +2,48 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Filament\Models\Contracts\FilamentUser;
-use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    public function canAccessPanel(Panel $panel): bool
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_CASHIER = 'cashier';
+    public const ROLE_STAFF = 'staff';
+
+    public const ROLES = [
+        self::ROLE_ADMIN => 'مدير النظام',
+        self::ROLE_CASHIER => 'أمين خزينة',
+        self::ROLE_STAFF => 'موظف استقبال',
+    ];
+
+    public function isAdmin(): bool
     {
-        return true;
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function canManageTreasury(): bool
+    {
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_CASHIER], true);
+    }
+
+    public function canManageContent(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function roleLabel(): string
+    {
+        return self::ROLES[$this->role] ?? $this->role;
     }
 
     /**
@@ -34,6 +56,7 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 }

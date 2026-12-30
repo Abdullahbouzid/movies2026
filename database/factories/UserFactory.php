@@ -30,7 +30,19 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
         ];
+    }
+
+    public function cashier(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_CASHIER]);
+    }
+
+    public function staff(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_STAFF]);
     }
 
     /**

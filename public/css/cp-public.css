@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════════════════════
+   Cinema Plus — public site skin: "Soft Glass" (design 05)
+   Loaded after movies.css / games.css to retune the whole shell.
+   Light is the default; [data-theme="dark"] switches to night glass.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#eef1f7;
+  --glass:rgba(255,255,255,.72);
+  --glass-strong:rgba(255,255,255,.92);
+  --glass-line:rgba(255,255,255,.9);
+  --card:#ffffff;
+  --card-2:#f1f3f8;
+  --line:rgba(20,24,36,.08);
+  --text:#141824;
+  --muted:#6d7488;
+  --accent:#e30613;
+  --accent-soft:rgba(227,6,19,.08);
+  --gold:#e30613;
+  --gold-soft:rgba(227,6,19,.08);
+  --r-xl:32px;
+  --r-lg:22px;
+  --r-pill:999px;
+  --shadow:0 40px 90px -60px rgba(20,24,36,.55);
+  --shadow-sm:0 18px 40px -30px rgba(20,24,36,.5);
+}
+
+[data-theme="dark"]{
+  --bg:#0b1020;
+  --glass:rgba(255,255,255,.06);
+  --glass-strong:rgba(255,255,255,.09);
+  --glass-line:rgba(255,255,255,.12);
+  --card:#141a2c;
+  --card-2:#1b2236;
+  --line:rgba(255,255,255,.10);
+  --text:#eef1f7;
+  --muted:#9aa3b8;
+  --accent:#ff4d57;
+  --accent-soft:rgba(255,77,87,.14);
+  --gold:#ff4d57;
+  --gold-soft:rgba(255,77,87,.14);
+  --shadow:0 40px 90px -60px #000;
+  --shadow-sm:0 18px 40px -30px #000;
+  color-scheme:dark;
+}
+
+/* ── canvas: pastel light / deep night ─────────────────── */
+body{background:var(--bg);color:var(--text)}
+body::before{
+  background:
+    radial-gradient(620px 520px at 88% 4%,rgba(255,208,214,.85),transparent 62%),
+    radial-gradient(620px 520px at 8% 18%,rgba(215,230,255,.9),transparent 64%),
+    radial-gradient(760px 520px at 55% 102%,rgba(228,220,255,.9),transparent 62%);
+  opacity:1;transition:opacity .3s;
+}
+[data-theme="dark"] body::before{
+  background:
+    radial-gradient(620px 520px at 88% 4%,rgba(255,77,87,.20),transparent 62%),
+    radial-gradient(620px 520px at 8% 18%,rgba(80,120,255,.20),transparent 64%),
+    radial-gradient(760px 520px at 55% 102%,rgba(150,110,255,.18),transparent 62%);
+}
+
+/* ── header: floating glass bar with pill nav ──────────── */
+header{
+  background:transparent;border:none;backdrop-filter:none;
+  padding:14px 0;position:sticky;top:0;
+}
+header .nav{
+  background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--glass-line);border-radius:var(--r-pill);
+  height:auto;padding:10px 18px;box-shadow:var(--shadow-sm);
+}
+.logo img{height:38px;width:auto;border-radius:8px;background:#fff;padding:3px 6px}
+.links{gap:4px;background:rgba(20,24,36,.05);padding:5px;border-radius:var(--r-pill)}
+[data-theme="dark"] .links{background:rgba(255,255,255,.06)}
+.links a{
+  padding:8px 15px;border-radius:var(--r-pill);font-size:13px;font-weight:800;color:var(--muted);
+}
+.links a:hover{color:var(--text);background:var(--glass-strong)}
+.links a.active{background:var(--text);color:var(--bg)}
+.links a.active::after{display:none}
+.btn-login{
+  background:var(--accent);color:#fff;border:none;border-radius:var(--r-pill);
+  padding:10px 20px;font-weight:800;font-size:12.5px;
+  box-shadow:0 14px 30px -14px rgba(227,6,19,.8);
+}
+.btn-login:hover{background:var(--accent);color:#fff;transform:translateY(-1px)}
+.mobile-menu-btn{background:var(--glass-strong);border:1px solid var(--line);border-radius:14px;color:var(--text)}
+
+/* ── theme / language switch ───────────────────────────── */
+.nav-tools{display:flex;align-items:center;gap:8px;flex:none}
+.cp-seg{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;
+  border:1px solid var(--line);border-radius:var(--r-pill);background:var(--glass-strong);
+}
+.cp-seg button,.cp-seg a{
+  border:none;background:none;cursor:pointer;padding:6px 10px;border-radius:var(--r-pill);
+  font-family:inherit;font-size:11.5px;font-weight:800;color:var(--muted);
+  text-decoration:none;line-height:1;transition:.18s;
+}
+.cp-seg button:hover,.cp-seg a:hover{color:var(--text);background:var(--card-2)}
+.cp-seg .on{background:var(--text);color:var(--bg)}
+.cp-seg a.on{background:var(--accent);color:#fff}
+
+/* ── buttons: pills ────────────────────────────────────── */
+.btn{border-radius:var(--r-pill);font-weight:800;font-size:14px;padding:14px 26px}
+.btn-gold{
+  background:var(--accent)!important;border-radius:var(--r-pill)!important;
+  box-shadow:0 16px 34px -16px rgba(227,6,19,.9);
+}
+.btn-gold::before{display:none}
+.btn-ghost{
+  border-radius:var(--r-pill)!important;border:1px solid var(--line)!important;
+  background:var(--glass-strong)!important;color:var(--text)!important;
+}
+.btn-ghost:hover{border-color:var(--text)!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── hero: light glass panel + pastel art ──────────────── */
+.hero{padding:26px 0 0}
+.hero-card{
+  background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--glass-line);border-radius:var(--r-xl);
+  box-shadow:var(--shadow);padding:44px 40px;min-height:340px;gap:34px;
+}
+.hero-bg-anim{
+  background:linear-gradient(150deg,rgba(255,208,214,.75),rgba(217,229,255,.85) 55%,rgba(231,219,255,.85))!important;
+  animation:none;
+}
+[data-theme="dark"] .hero-bg-anim{
+  background:linear-gradient(150deg,rgba(255,77,87,.16),rgba(80,120,255,.14) 55%,rgba(150,110,255,.16))!important;
+}
+.hero-card::before,.hero-card::after{opacity:.45;filter:blur(60px)}
+.hero-badge{
+  background:var(--accent-soft);border:1px solid rgba(227,6,19,.16);color:var(--accent);
+  border-radius:var(--r-pill);font-weight:800;
+}
+.hero h1{
+  background:none!important;-webkit-text-fill-color:currentColor;color:var(--text);
+  letter-spacing:-1.8px;
+}
+.hero h1 em{background:none!important;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.hero-meta{color:var(--muted)}
+.hero-meta .star{color:var(--accent)}
+.hero p{color:var(--muted)}
+.hero-poster{border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow-sm)}
+.hero-particles{opacity:.35}
+.hero-particle{background:rgba(255,255,255,.9);box-shadow:0 0 10px rgba(227,6,19,.35)}
+.scroll-indicator{color:var(--muted)}
+
+/* ── ticker: glass strip ───────────────────────────────── */
+.ticker{
+  background:var(--glass);backdrop-filter:blur(18px);
+  border-block:1px solid var(--glass-line);margin-top:22px;
+}
+.ticker::before{background:linear-gradient(90deg,var(--bg) 30%,transparent)}
+.ticker::after{background:linear-gradient(-90deg,var(--bg) 30%,transparent)}
+.ticker-item{color:var(--text);font-weight:800;font-size:13px}
+.ticker-item .tick-dot{background:var(--accent);box-shadow:0 0 8px rgba(227,6,19,.5)}
+
+/* ── stats ─────────────────────────────────────────────── */
+.stats-bar{
+  background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+.stats-bar::before{display:none}
+.stat-num{background:none!important;-webkit-text-fill-color:currentColor;color:var(--text)}
+.stat-label{color:var(--muted);font-weight:800}
+.stat-item:not(:last-child)::after{background:var(--line)}
+
+/* ── filters: pills ────────────────────────────────────── */
+.days button,.genres button{
+  border-radius:var(--r-pill)!important;border:1px solid var(--line)!important;
+  background:var(--glass-strong)!important;color:var(--muted)!important;
+  font-weight:800;padding:9px 16px!important;
+}
+.days button:hover,.genres button:hover{color:var(--text)!important;border-color:var(--text)!important}
+.days button.active,.genres button.active{
+  background:var(--text)!important;border-color:var(--text)!important;color:var(--bg)!important;
+}
+
+/* ── section heads ─────────────────────────────────────── */
+.section-head h2::before{width:4px;height:20px;border-radius:var(--r-pill);background:var(--accent)}
+.count{
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+  border-radius:var(--r-pill)!important;padding:4px 12px!important;font-weight:800;
+}
+
+/* ── cards ─────────────────────────────────────────────── */
+.card,.coming-card,.movie-card,.game-card,.why-card{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  border-radius:var(--r-lg)!important;box-shadow:var(--shadow-sm);
+}
+.movie-card,.game-card{overflow:hidden;transition:transform .25s,box-shadow .25s}
+.movie-card:hover,.game-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(20,24,36,.55)}
+.movie-card::before{display:none}
+.movie-body,.game-body{background:var(--card)!important}
+.card-badge{border-radius:var(--r-pill)!important}
+
+/* ── coming soon / why us / footer ─────────────────────── */
+.coming-card:hover{transform:translateY(-5px)}
+.why-icon{background:var(--accent-soft);color:var(--accent);border-radius:16px}
+footer{background:var(--glass);backdrop-filter:blur(20px);border-top:1px solid var(--glass-line)}
+[data-theme="dark"] footer{background:rgba(255,255,255,.04)}
+.foot-bottom{border-top-color:var(--line)}
+
+/* ── floating CTA + modal ──────────────────────────────── */
+.floating-cta{
+  border-radius:var(--r-pill);background:var(--accent);color:#fff;
+  box-shadow:0 20px 40px -18px rgba(227,6,19,.9);
+}
+.modal,.modal-card,.booking-modal,.success-card,.ticket{
+  background:var(--glass-strong)!important;backdrop-filter:blur(24px);
+  border:1px solid var(--glass-line)!important;border-radius:26px!important;
+  color:var(--text);
+}
+.modal-overlay{background:rgba(20,24,36,.35);backdrop-filter:blur(6px)}
+[data-theme="dark"] .modal-overlay{background:rgba(4,6,14,.6)}
+.modal-close{background:var(--card-2);color:var(--text);border-radius:50%}
+.field-modal input,.field-modal select,.field-modal textarea,
+.modal input,.modal select,.modal textarea{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  border-radius:14px!important;color:var(--text)!important;
+}
+.ticket-tabs button,.ticket-tabs .tab{
+  border-radius:var(--r-pill)!important;border:1px solid var(--line)!important;
+  background:var(--card)!important;color:var(--muted)!important;font-weight:800;
+}
+.ticket-tabs button.active,.ticket-tabs .tab.active{
+  background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;
+}
+.vip-perks{
+  background:var(--accent-soft);color:var(--accent);border-radius:14px;
+  border:1px solid rgba(227,6,19,.16);
+}
+.ticket,.success-card{box-shadow:var(--shadow-sm)}
+
+/* ── dark-mode text safety net ─────────────────────────── */
+[data-theme="dark"] .stat-num,[data-theme="dark"] .section-head h2,
+[data-theme="dark"] .coming-body h4,[data-theme="dark"] .why-card h4,
+[data-theme="dark"] .movie-body h3,[data-theme="dark"] .game-body h3{color:var(--text)}
+[data-theme="dark"] .coming-body p,[data-theme="dark"] .why-card p{color:var(--muted)}
+[data-theme="dark"] .country-btn,[data-theme="dark"] .country-search,
+[data-theme="dark"] .country-dropdown{background:var(--card);color:var(--text);border-color:var(--line)}
+
+/* keep the brand mark legible on both themes */
+.logo img{filter:none}
+[data-theme="dark"] .logo img{filter:drop-shadow(0 0 12px rgba(255,77,87,.35))}
+
+@media (max-width:1100px){
+  .cp-seg{display:none}
+  .nav-tools .btn-login{display:none}
+}
+@media (max-width:768px){
+  header .nav{border-radius:20px;padding:10px 14px}
+  .links{background:transparent;padding:0}
+  .hero-card{padding:30px 22px;border-radius:26px}
+}
+
+/* ── hero art card: pastel glass instead of brand gradient ── */
+.hero-poster{
+  background:linear-gradient(150deg,#ffd0d6,#d9e5ff 55%,#e7dbff)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+}
+[data-theme="dark"] .hero-poster{
+  background:linear-gradient(150deg,#2a1f33,#1b2740 55%,#2a2340)!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+.hero-poster::before{
+  background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.55),transparent 45%),
+             linear-gradient(to top,rgba(255,255,255,.9),transparent 62%)!important;
+}
+[data-theme="dark"] .hero-poster::before{
+  background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.16),transparent 45%),
+             linear-gradient(to top,rgba(11,16,32,.92),transparent 62%)!important;
+}
+.hero-poster h4{color:#141824!important;text-shadow:none!important}
+[data-theme="dark"] .hero-poster h4{color:#fff!important}
+.hero-poster span{color:#4a5165!important}
+[data-theme="dark"] .hero-poster span{color:#9aa3b8!important}
+.hero-poster-icon{filter:none!important;opacity:.75}
+
+/* ── compact card posters (design 05 proportions) ───────── */
+.movie-card .poster{aspect-ratio:16/11}
+@media (max-width:600px){.movie-card .poster{aspect-ratio:16/12}}
+.movie-card .poster-bottom h3{font-size:19px}

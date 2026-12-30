@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 — سويسري شبكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f2f2f2;color:#0a0a0a;font-family:Tajawal,sans-serif}
+.meta{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:10px 24px;background:#0a0a0a;color:#fff;font-size:12px}
+.meta b{font-family:Archivo;font-size:18px;color:#e30613}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+.site{background:#fff;border:2px solid #0a0a0a}
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:14px 22px;border-bottom:2px solid #0a0a0a}
+.logo{font-family:Archivo;font-size:15px;font-weight:900;letter-spacing:-.3px}
+.logo em{font-style:normal;color:#e30613}
+.nav{display:flex;justify-content:flex-end}
+.nav a{padding:0 14px;font-size:12px;font-weight:700;color:#0a0a0a;text-decoration:none;border-inline-start:1px solid #d8d8d8}
+.nav a.on{background:#0a0a0a;color:#fff}
+.badge{font-family:Archivo;font-size:10px;font-weight:900;letter-spacing:1px;padding:6px 10px;background:#e30613;color:#fff}
+.hero{display:grid;grid-template-columns:2fr 1fr;border-bottom:2px solid #0a0a0a}
+.hero-main{padding:36px 30px;border-inline-end:2px solid #0a0a0a}
+.hero-num{font-family:Archivo;font-size:92px;font-weight:900;line-height:.85;letter-spacing:-6px;color:#e30613}
+h1{font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-top:14px;max-width:17ch}
+.hero p{font-size:13px;line-height:1.95;color:#4a4a4a;margin:16px 0 22px;max-width:38ch}
+.cta{display:flex}
+.btn{font-size:12px;font-weight:900;padding:13px 22px;background:#e30613;color:#fff;border:2px solid #e30613}
+.btn.ghost{background:#fff;color:#0a0a0a;border-color:#0a0a0a}
+.hero-side{display:grid;grid-template-rows:repeat(4,1fr)}
+.kpi{padding:14px 18px;border-bottom:1px solid #d8d8d8;display:flex;align-items:baseline;gap:10px}
+.kpi:last-child{border:none}
+.kpi b{font-family:Archivo;font-size:29px;font-weight:900;letter-spacing:-1.5px}
+.kpi span{font-size:11px;color:#6b6b6b;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:2px solid #0a0a0a}
+.days div{padding:12px 6px;text-align:center;font-size:11px;font-weight:800;border-inline-end:1px solid #d8d8d8}
+.days div:last-child{border:none}
+.days div.on{background:#0a0a0a;color:#fff}
+.days em{display:block;font-style:normal;font-family:Archivo;font-size:16px;font-weight:900;margin-top:3px}
+.days div.on em{color:#ff5a5f}
+.head{display:flex;align-items:baseline;gap:12px;padding:20px 22px 12px}
+.head h2{font-size:18px;font-weight:900;letter-spacing:-.5px}
+.head span{margin-inline-start:auto;font-family:Archivo;font-size:10px;font-weight:900;letter-spacing:2px;color:#e30613}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #0a0a0a}
+.card{padding:16px;border-inline-end:1px solid #d8d8d8;border-bottom:1px solid #d8d8d8}
+.card:nth-child(4n){border-inline-end:none}
+.poster{height:120px;background:#0a0a0a;color:#fff;display:grid;place-items:center;font-family:Archivo;font-size:10px;font-weight:900;letter-spacing:3px;margin-bottom:12px}
+.card h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.card .m{font-size:10.5px;color:#6b6b6b;font-weight:700}
+.times{display:flex;margin-top:10px}
+.times b{flex:1;text-align:center;font-family:Archivo;font-size:10.5px;font-weight:800;padding:5px 0;border:1px solid #0a0a0a;border-inline-end:none}
+.times b:last-child{border-inline-end:1px solid #0a0a0a}
+.times b.hot{background:#e30613;color:#fff;border-color:#e30613}
+.tvlabel{margin:40px 0 10px;font-family:Archivo;font-size:10px;font-weight:900;letter-spacing:4px;color:#6b6b6b}
+.tv{aspect-ratio:16/9;background:#fff;border:2px solid #0a0a0a;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.tvhead{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-bottom:2px solid #0a0a0a;padding-bottom:10px}
+.tvhead b{font-family:Archivo;font-size:14px;font-weight:900}
+.tvhead span{font-size:11px;color:#6b6b6b;font-weight:700}
+.tvhead .c{font-family:Archivo;font-size:26px;font-weight:900;letter-spacing:-1.5px}
+.now{display:flex;align-items:baseline;gap:10px}
+.now em{font-style:normal;font-family:Archivo;font-size:9.5px;font-weight:900;letter-spacing:2px;background:#e30613;color:#fff;padding:3px 7px}
+.now b{font-size:14px;font-weight:900}
+.tvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
+.tvc{border:1px solid #0a0a0a;padding:9px;display:flex;flex-direction:column;gap:4px}
+.tvc .t{font-size:12px;font-weight:900}
+.tvc .s{font-size:9.5px;color:#6b6b6b;font-weight:700}
+.tvc .tt{margin-top:auto;display:flex;gap:3px;flex-wrap:wrap}
+.tvc .tt i{font-style:normal;font-family:Archivo;font-size:9px;font-weight:800;background:#0a0a0a;color:#fff;padding:2px 4px}
+</style></head><body>
+<div class="meta"><b>04</b><b style="font-family:Tajawal;font-size:14px;color:#fff">سويسري شبكي — Swiss Grid</b><span style="color:#9a9a9a">أبيض/أسود + أحمر واحد · شبكة صارمة · أرقام ضخمة · بلا ظلال</span></div>
+<div class="wrap">
+  <div class="site">
+    <div class="top"><div class="logo">CINEMA<em>+</em>PLUS</div>
+      <div class="nav"><a class="on" href="#">الأفلام</a><a href="#">الألعاب</a><a href="#">النادي</a><a href="#">المقهى</a></div>
+      <span class="badge">BOOK NOW</span></div>
+    <div class="hero">
+      <div class="hero-main"><div class="hero-num">09</div>
+        <h1>أفلام هذا الأسبوع على ثلاث قاعات</h1>
+        <p>جدول واضح، أسعار معلنة، وحجز بخطوتين. اختر اليوم ثم العرض ثم المقاعد.</p>
+        <div class="cta"><button class="btn">احجز تذكرتك</button><button class="btn ghost">الجدول</button></div></div>
+      <div class="hero-side">
+        <div class="kpi"><b>504+</b><span>عرض أسبوعي</span></div>
+        <div class="kpi"><b>3</b><span>قاعات مجهزة</span></div>
+        <div class="kpi"><b>98%</b><span>رضا الزوار</span></div>
+        <div class="kpi"><b>21:30</b><span>آخر عرض اليوم</span></div>
+      </div>
+    </div>
+    <div class="days"><div class="on">الأربعاء<em>23</em></div><div>الخميس<em>24</em></div><div>الجمعة<em>25</em></div><div>السبت<em>26</em></div><div>الأحد<em>27</em></div><div>الاثنين<em>28</em></div><div>الثلاثاء<em>29</em></div></div>
+    <div class="head"><h2>قائمة الأفلام</h2><span>SHOWTIMES / TODAY</span></div>
+    <div class="grid">
+      <div class="card"><div class="poster">POSTER</div><h3>ظل المدينة</h3><div class="m">إثارة · 128 د · ★ 8.6</div><div class="times"><b>14:00</b><b class="hot">16:30</b><b>19:00</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>رحلة الصحراء</h3><div class="m">مغامرة · 142 د · ★ 8.1</div><div class="times"><b>14:00</b><b>16:30</b><b class="hot">19:00</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>النجم الأخير</h3><div class="m">خيال علمي · 155 د · ★ 9.0</div><div class="times"><b>16:30</b><b>19:00</b><b class="hot">21:30</b></div></div>
+      <div class="card"><div class="poster">POSTER</div><h3>قلوب حائرة</h3><div class="m">رومانسي · 112 د · ★ 7.4</div><div class="times"><b>14:00</b><b>19:00</b><b>21:30</b></div></div>
+    </div>
+  </div>
+  <div class="tvlabel">LOBBY SCREEN / شاشة العرض</div>
+  <div class="tv">
+    <div class="tvhead"><b>CINEMA+PLUS</b><span>الأربعاء 23 ديسمبر</span><span class="c">19:42</span></div>
+    <div class="now"><em>NOW</em><b>ظل المدينة · 19:00</b></div>
+    <div class="tvgrid">
+      <div class="tvc"><div class="t">ظل المدينة</div><div class="s">إثارة · 128 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">رحلة الصحراء</div><div class="s">مغامرة · 142 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">النجم الأخير</div><div class="s">خيال علمي · 155 د</div><div class="tt"><i>21:30</i></div></div>
+      <div class="tvc"><div class="t">قلوب حائرة</div><div class="s">رومانسي · 112 د</div><div class="tt"><i>19:00</i><i>21:30</i></div></div>
+    </div>
+  </div>
+</div></body></html>

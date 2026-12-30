@@ -14,7 +14,7 @@ class Movie extends Model
     public const STATUS_COMING_SOON = 'coming_soon';
 
     protected $fillable = [
-        'name', 'image', 'video', 'trailer_url', 'poster_from', 'poster_to', 'accent_icon', 'genre_id', 'description',
+        'name', 'image', 'poster_from', 'poster_to', 'accent_icon', 'genre_id', 'description',
         'duration', 'rating', 'ratings_count', 'age_rating', 'status', 'badge', 'release_date',
     ];
 
@@ -38,6 +38,23 @@ class Movie extends Model
     public function showtimes(): HasMany
     {
         return $this->hasMany(Showtime::class);
+    }
+
+    public function videos(): HasMany
+    {
+        return $this->hasMany(MovieVideo::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function publishedVideos(): HasMany
+    {
+        return $this->videos()->where('is_published', true);
+    }
+
+    public function trailer(): ?MovieVideo
+    {
+        $videos = $this->publishedVideos()->get();
+
+        return $videos->firstWhere('type', MovieVideo::TYPE_TRAILER) ?? $videos->first();
     }
 
     public function bookings(): HasMany
@@ -85,7 +102,7 @@ class Movie extends Model
     }
 
     /**
-     * Deterministic red-family gradient so every movie gets a distinct poster
+     * Deterministic deep-tone gradient so every movie gets a distinct poster
      * even when no explicit colors are stored.
      *
      * @return array{0:string, 1:string}
@@ -93,18 +110,20 @@ class Movie extends Model
     private function fallbackGradient(): array
     {
         $palette = [
-            ['#eb1e23', '#7a0d10'],
-            ['#c4171c', '#eb1e23'],
-            ['#8b1115', '#e71d24'],
-            ['#e71d24', '#a81216'],
-            ['#5c0a0d', '#e71d24'],
-            ['#a81216', '#e71d24'],
-            ['#7a0d10', '#c4171c'],
+            ['#7b2d3a', '#2b1620'],
+            ['#2b3a6b', '#131a2e'],
+            ['#1f4d4a', '#0f2624'],
+            ['#4a2d6b', '#221332'],
+            ['#6b4a1f', '#2e2110'],
+            ['#6b1f4a', '#2b0f20'],
+            ['#2d4a7b', '#101a2e'],
+            ['#3f2d6b', '#181028'],
         ];
 
         return $palette[$this->id % count($palette)];
     }
 
+<<<<<<< HEAD
     public function videoUrl(): ?string
     {
         $source = $this->video ? asset('storage/' . $this->video) : $this->trailer_url;
@@ -122,6 +141,8 @@ class Movie extends Model
         return VideoEmbed::resolve($source)['type'] ?? null;
     }
 
+=======
+>>>>>>> fb36200 (feat: add verification page for bookings with QR code display)
     public function stars(): string
     {
         $rating = (float) $this->rating;

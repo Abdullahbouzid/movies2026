@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 تصاميم — سينما بلاس</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f1115;color:#e9ecf2;font-family:Tajawal,sans-serif;padding:32px 26px 70px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:#8b93a4;font-size:13px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.item{background:#161922;border:1px solid #232838;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:.2s}
+.item:hover{transform:translateY(-3px);border-color:#e30613}
+.head{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.num{font-size:22px;font-weight:900;color:#e30613;min-width:38px}
+.head b{font-size:14.5px;display:block}
+.head span{font-size:11.5px;color:#8b93a4}
+.frame{position:relative;height:330px;overflow:hidden;border-top:1px solid #232838;background:#0b0d12}
+.frame iframe{position:absolute;top:0;right:0;width:1400px;height:1000px;border:0;transform-origin:top right}
+</style></head><body>
+<h1>7 تصاميم مقترحة — الموقع + شاشة العرض</h1>
+<div class="sub">اضغط على أي رقم لفتح التصميم بالحجم الكامل. كل تصميم يعرض شاشة الموقع وشاشة التلفاز بنفس الأسلوب.</div>
+<div class="grid">
+  <a class="item" href="01.html"><div class="head"><span class="num">01</span><div><b>سينما نوار — Noir &amp; Gold</b><span>أسود + ذهبي · كلاسيكي راقٍ</span></div></div><div class="frame"><iframe src="01.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="02.html"><div class="head"><span class="num">02</span><div><b>نيون سايبر — Cyber Neon</b><span>نيون بنفسجي/سماوي · تقني حديث</span></div></div><div class="frame"><iframe src="02.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="03.html"><div class="head"><span class="num">03</span><div><b>مجلة تحريرية — Editorial</b><span>ورق كريمي + أحمر صحفي</span></div></div><div class="frame"><iframe src="03.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="04.html"><div class="head"><span class="num">04</span><div><b>سويسري شبكي — Swiss Grid</b><span>شبكة صارمة · بلا ظلال</span></div></div><div class="frame"><iframe src="04.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="05.html"><div class="head"><span class="num">05</span><div><b>زجاج ناعم — Soft Glass</b><span>فاتح · باستيل · زوايا دائرية</span></div></div><div class="frame"><iframe src="05.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="06.html"><div class="head"><span class="num">06</span><div><b>بوتيك فاخر — Luxury</b><span>أخضر داكن + ذهبي · فندقي</span></div></div><div class="frame"><iframe src="06.html" loading="lazy"></iframe></div></a>
+  <a class="item" href="07.html"><div class="head"><span class="num">07</span><div><b>مودرن بولد — Bold</b><span>أبيض + أحمر · حدود سميكة</span></div></div><div class="frame"><iframe src="07.html" loading="lazy"></iframe></div></a>
+</div>
+<script>
+  // scale each preview so the whole width of the design fits its card
+  function fit() {
+    document.querySelectorAll('.frame').forEach(function (f) {
+      var s = f.clientWidth / 1400;
+      var i = f.querySelector('iframe');
+      if (i) i.style.transform = 'scale(' + s + ')';
+      f.style.height = Math.round(1000 * s * 0.62) + 'px';
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body></html>
